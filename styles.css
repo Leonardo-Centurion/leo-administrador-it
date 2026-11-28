@@ -14,3 +14,14 @@
 .faq>.eyebrow,.faq>h2,.faq>.accordion{grid-column:1;grid-row:auto}
 .faq>.accordion{padding-top:10px}
 }
+
+/* Logo nuevo en encabezado y pie */
+.brand img{width:72px;height:72px;filter:drop-shadow(0 2px 8px #000a)}
+footer{align-items:center}
+.footer-brand{display:flex;align-items:center;gap:16px}
+.footer-brand img{width:64px;height:auto;flex:none}
+@media(max-width:800px){
+.brand img{width:54px;height:54px}
+footer{align-items:flex-start}
+.footer-brand img{width:56px}
+}
