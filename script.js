@@ -8,3 +8,8 @@ menuButton?.addEventListener('click', () => {
 document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => {
   nav.classList.remove('open'); menuButton?.setAttribute('aria-expanded', 'false'); if (menuButton) menuButton.textContent = 'Menú';
 }));
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
+  if (window.caches) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k)));
+}
