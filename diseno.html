@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16231f">
+<meta name="description" content="Diseño gráfico en Saladas: tarjetas personales, invitaciones, flyers y logos a medida. Probá cómo quedaría el tuyo y pedilo por WhatsApp.">
+<title>Diseño gráfico — Leo Administrador IT</title>
+<link rel="icon" href="assets/logo-leo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@500;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16231f;--ink2:#22332d;--paper:#f7f6f1;--sand:#eeede6;--gold:#c59a50;--gold2:#e2c78e;--muted:#66706b;--line:rgba(22,35,31,.14);
+--c:#14a6dc;--m:#d8327f;--y:#f4c51f;--k:#1c1c1c;
+--display:"Aptos Display","Segoe UI",Inter,Arial,sans-serif;--sans:Inter,"Segoe UI",Arial,sans-serif;--gutter:clamp(20px,6.5vw,104px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- Encabezado (igual al sitio) ---------- */
+.topbar{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--gutter);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:18px}
+.brand small{display:block;margin-top:4px;color:#ffffffb8;font-size:13px;font-weight:500;letter-spacing:.08em}
+.logo-shine{position:relative;display:inline-block;line-height:0;flex:none;isolation:isolate}
+.logo-shine img{display:block;width:88px;height:88px;object-fit:contain;animation:logoGlow 4.5s ease-in-out infinite}
+.logo-shine:after{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 47%,rgba(170,225,255,.6) 52%,transparent 68%) no-repeat;background-size:260% 100%;background-position:150% 0;-webkit-mask:url("assets/logo-leo.png") center/contain no-repeat;mask:url("assets/logo-leo.png") center/contain no-repeat;animation:logoSweep 4.5s ease-in-out infinite}
+@keyframes logoSweep{0%,55%{background-position:150% 0}85%,100%{background-position:-60% 0}}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 2px 6px #000a)}70%{filter:drop-shadow(0 2px 6px #000a) drop-shadow(0 0 14px rgba(60,170,255,.75))}}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;transition:color .2s}.nav a:hover{color:var(--gold2)}
+.nav a[aria-current]{color:var(--gold2)}
+
+/* ---------- Portada: trama de puntos CMYK ---------- */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;padding:150px var(--gutter) 84px;background:var(--ink);color:#fff;overflow:hidden}
+#halftone{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero:after{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,35,31,.92) 0%,rgba(22,35,31,.7) 38%,rgba(22,35,31,0) 70%),linear-gradient(0deg,rgba(22,35,31,.85),transparent 40%);content:"";pointer-events:none}
+.crop{position:absolute;z-index:2;width:34px;height:34px;pointer-events:none;opacity:.55}
+.crop:before,.crop:after{position:absolute;background:#fff;content:""}
+.crop:before{width:100%;height:1px;top:50%}.crop:after{width:1px;height:100%;left:50%}
+.crop.tl{top:118px;left:calc(var(--gutter) - 17px)}.crop.tr{top:118px;right:calc(var(--gutter) - 17px)}
+.crop.bl{bottom:40px;left:calc(var(--gutter) - 17px)}.crop.br{bottom:40px;right:calc(var(--gutter) - 17px)}
+.hero-inner{position:relative;z-index:2;max-width:640px}
+.hero h1{margin:0;font:600 clamp(46px,7.4vw,104px)/.93 var(--display);letter-spacing:-.045em}
+.hero h1 span{display:block}
+.hero h1 .ink{-webkit-text-stroke:1.5px rgba(255,255,255,.85);color:transparent;transition:color .5s}
+.hero h1:hover .ink{color:#fff}
+.hero p{max-width:470px;margin:26px 0 0;color:rgba(255,255,255,.74);font-size:clamp(16px,1.4vw,18px);line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:1px solid transparent;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold2);color:var(--ink)}.btn-gold:hover{background:#ecd6a6;box-shadow:0 10px 30px rgba(226,199,142,.3)}
+.btn-line{border-color:rgba(255,255,255,.4);color:#fff}.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-wa{background:#25D366;color:#fff;width:100%;justify-content:center;min-height:58px;font-size:16px}.btn-wa:hover{background:#1ebe5a;box-shadow:0 12px 30px rgba(37,211,102,.35)}
+.btn-wa svg{width:24px;height:24px}
+.colorbar{position:absolute;z-index:2;right:var(--gutter);bottom:34px;display:flex;gap:0;border:1px solid rgba(255,255,255,.25)}
+.colorbar i{display:block;width:22px;height:14px}
+.hero-hint{position:absolute;z-index:2;right:var(--gutter);bottom:60px;margin:0;color:rgba(255,255,255,.5);font-size:12.5px}
+
+/* ---------- Secciones ---------- */
+section{padding:clamp(72px,9vw,120px) var(--gutter)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head h2{margin:0;max-width:640px;font:600 clamp(36px,4.8vw,62px)/.98 var(--display);letter-spacing:-.04em}
+.sec-head p{max-width:400px;margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+
+/* ---------- Armador ---------- */
+.builder{background:var(--paper)}
+.studio{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.controls{display:flex;flex-direction:column;gap:26px}
+.group-title{display:block;margin:0 0 10px;font-size:14px;font-weight:700}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.type{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.type svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6}
+.type:hover{border-color:var(--gold)}
+.type[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.type[aria-pressed=true] svg{stroke:var(--gold2)}
+.fields{display:grid;gap:12px}
+.field label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:#3d4843}
+.field input,.field select{width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:15px;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(197,154,80,.18)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatch{position:relative;width:44px;height:44px;padding:0;border:2px solid transparent;border-radius:50%;cursor:pointer;background:conic-gradient(var(--a) 0 50%,var(--b) 0);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .2s}
+.swatch:hover{transform:scale(1.08)}
+.swatch[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.styles{display:flex;gap:8px}
+.style-btn{flex:1;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.style-btn[data-s=elegante]{font-family:"Playfair Display",serif;font-style:italic;font-size:16px}
+.style-btn[data-s=moderno]{font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em}
+.style-btn[data-s=divertido]{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px}
+.style-btn:hover{border-color:var(--gold)}
+.style-btn[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.note{margin:-6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+
+/* Mesa de trabajo con la hoja */
+.desk{position:sticky;top:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:560px;padding:56px 28px 70px;border-radius:18px;background:radial-gradient(circle at 30% 20%,#fff 0,transparent 60%),var(--sand);overflow:hidden}
+.desk:before{position:absolute;inset:0;background-image:radial-gradient(rgba(22,35,31,.09) 1px,transparent 1.2px);background-size:18px 18px;content:""}
+.sheet-wrap{position:relative;width:100%;display:flex;justify-content:center}
+.sheet{position:relative;width:min(100%,var(--w));aspect-ratio:var(--ar);transition:width .5s cubic-bezier(.2,.8,.2,1),aspect-ratio .5s cubic-bezier(.2,.8,.2,1)}
+.sheet .mark{position:absolute;width:16px;height:16px}
+.sheet .mark:before,.sheet .mark:after{position:absolute;background:var(--ink);content:"";opacity:.55}
+.mark.tl{top:-22px;left:-22px}.mark.tr{top:-22px;right:-22px}.mark.bl{bottom:-22px;left:-22px}.mark.br{bottom:-22px;right:-22px}
+.mark.tl:before,.mark.bl:before{width:16px;height:1px;right:6px;top:15px}.mark.tr:before,.mark.br:before{width:16px;height:1px;left:6px;top:15px}
+.mark.bl:before,.mark.br:before{top:0}
+.mark.tl:after,.mark.tr:after{width:1px;height:16px;left:15px;bottom:6px}.mark.tr:after,.mark.br:after{left:0}
+.mark.bl:after,.mark.br:after{width:1px;height:16px;top:6px}.mark.bl:after{left:15px}
+.mark.tl:before{right:auto;left:-6px}.mark.bl:before{left:-6px;top:15px}
+.mark.tl:after{top:-6px;bottom:auto}.mark.tr:after{top:-6px;bottom:auto}
+.mark.tr:before{left:auto;right:-6px}.mark.br:before{left:auto;right:-6px;top:15px}
+.mark.bl:after,.mark.br:after{top:auto;bottom:-6px}
+.art{position:absolute;inset:0;overflow:hidden;border-radius:3px;background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 50px -12px rgba(22,35,31,.35);container-type:inline-size}
+.art.swap{animation:printIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes printIn{from{clip-path:inset(0 0 100% 0);filter:saturate(0)}to{clip-path:inset(0 0 0 0);filter:none}}
+.desk-meta{position:absolute;left:28px;right:28px;bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);font-size:12.5px}
+.desk-meta .colorbar{position:static;border-color:rgba(22,35,31,.2)}
+.desk-meta .colorbar i{width:16px;height:10px}
+
+/* ---------- Plantillas de la vista previa ---------- */
+.art *{margin:0}
+.f-elegante .t-title{font-family:"Great Vibes",cursive;font-weight:400}
+.f-elegante .t-head{font-family:"Playfair Display",serif}
+.f-elegante .t-body{font-family:"Playfair Display",serif}
+.f-moderno .t-title,.f-moderno .t-head{font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:-.02em}
+.f-moderno .t-body{font-family:Montserrat,sans-serif;font-weight:500}
+.f-divertido .t-title,.f-divertido .t-head{font-family:Fredoka,sans-serif;font-weight:700}
+.f-divertido .t-body{font-family:Fredoka,sans-serif;font-weight:500}
+.t-ac{color:var(--ac)}
+.fill{position:absolute;inset:0}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* Tarjeta */
+.card{display:grid;grid-template-columns:38% 1fr;height:100%}
+.card .side{display:flex;align-items:center;justify-content:center;background:var(--ac)}
+.card .mono{display:grid;place-items:center;width:58cqw;max-width:62%;aspect-ratio:1;border-radius:50%;border:.5cqw solid var(--bg);color:var(--bg);font-size:9cqw}
+.card .main{display:flex;flex-direction:column;justify-content:center;padding:0 7cqw}
+.card .name{font-size:6.6cqw;line-height:1.05}
+.card .role{margin-top:1.2cqw;font-size:3cqw;opacity:.8}
+.card .rule{width:12cqw;height:.45cqw;margin:3.4cqw 0;background:var(--ac)}
+.card .info{font-size:2.8cqw;line-height:1.6}
+.f-elegante .card{grid-template-columns:1fr;position:relative}
+.f-elegante .card:before{position:absolute;inset:3.2cqw;border:.3cqw solid var(--ac);content:""}
+.f-elegante .card:after{position:absolute;inset:4.4cqw;border:.15cqw solid var(--ac);opacity:.6;content:""}
+.f-elegante .card .side{display:none}
+.f-elegante .card .main{align-items:center;text-align:center}
+.f-elegante .card .name{font-size:10cqw}
+.f-elegante .card .rule{width:22cqw;height:.25cqw}
+.f-divertido .card{grid-template-columns:1fr;position:relative}
+.f-divertido .card .side{position:absolute;right:-16cqw;top:-22cqw;width:54cqw;aspect-ratio:1;border-radius:46% 54% 40% 60%/55% 45% 55% 45%}
+.f-divertido .card .mono{position:absolute;left:12cqw;bottom:14cqw;width:20cqw;font-size:8cqw}
+.f-divertido .card .main{position:relative;padding-right:36cqw}
+.f-divertido .card .rule{border-radius:9px;height:1cqw}
+
+/* Invitación */
+.inv{position:absolute;inset:0;padding:9cqw 8cqw}
+.inv .orn{width:60cqw;margin:0 auto 3cqw;color:var(--ac)}
+.inv .ev{font-size:4.2cqw;letter-spacing:.06em}
+.inv .name{font-size:15cqw;line-height:1;margin:3cqw 0 4cqw}
+.inv .big{font-size:30cqw;line-height:.85;color:var(--ac)}
+.inv .date{font-size:4.4cqw}
+.inv .place{margin-top:2cqw;font-size:3.6cqw;opacity:.8}
+.inv .ring{position:absolute;inset:5cqw;border:.4cqw solid var(--ac);border-radius:50% 50% 6cqw 6cqw/32% 32% 6cqw 6cqw;opacity:.7}
+.f-moderno .inv{display:flex;flex-direction:column;justify-content:flex-end;text-align:left;align-items:flex-start}
+.f-moderno .inv .name{font-size:12cqw;text-transform:uppercase}
+.f-moderno .inv .stripe{position:absolute;left:0;right:0;top:0;height:42%;background:var(--ac)}
+.f-moderno .inv .big{position:absolute;top:4cqw;right:6cqw;color:var(--bg);font-size:42cqw}
+.dots{opacity:.55}.dots i{position:absolute;border-radius:50%;background:var(--ac)}
+
+/* Flyer */
+.fly{position:absolute;inset:0;display:flex;flex-direction:column}
+.fly .top{flex:1;display:flex;flex-direction:column;justify-content:center;padding:9cqw 8cqw 6cqw;position:relative}
+.fly .kick{display:inline-block;align-self:flex-start;padding:1.6cqw 3.4cqw;border-radius:99px;background:var(--ac);color:var(--bg);font-size:3.4cqw}
+.fly .title{margin-top:5cqw;font-size:13cqw;line-height:.95}
+.fly .msg{margin-top:5cqw;font-size:5cqw;line-height:1.25}
+.fly .list{margin-top:5cqw;font-size:3.8cqw;line-height:1.7;opacity:.85}
+.fly .band{display:flex;justify-content:space-between;align-items:center;padding:5cqw 8cqw;background:var(--ac);color:var(--bg);font-size:4.2cqw}
+.fly .band b{font-size:5.4cqw}
+.f-elegante .fly .top{align-items:center;text-align:center}
+.f-elegante .fly .kick{align-self:center;background:none;border:.3cqw solid var(--ac);color:var(--ac)}
+.f-elegante .fly .title{font-size:17cqw;font-weight:400}
+
+/* Logo */
+.logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqw;text-align:center;padding:8cqw}
+.logo .emb{display:grid;place-items:center;width:38cqw;aspect-ratio:1;background:var(--ac);color:var(--bg);font-size:20cqw;line-height:1}
+.f-elegante .logo .emb{border-radius:50%;background:none;color:var(--ac);border:.6cqw solid var(--ac);box-shadow:0 0 0 2cqw var(--bg),0 0 0 2.4cqw var(--ac);font-size:18cqw}
+.f-moderno .logo .emb{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.f-divertido .logo .emb{border-radius:42% 58% 50% 50%/55% 45% 55% 45%;transform:rotate(-6deg)}
+.logo .name{font-size:10cqw;line-height:1}
+.f-elegante .logo .name{font-family:"Playfair Display",serif;font-weight:700;letter-spacing:.04em}
+.logo .tag{font-size:4cqw;opacity:.75;letter-spacing:.08em}
+
+/* ---------- Trabajos ---------- */
+.works{background:var(--ink);color:#fff}
+.works .sec-head p{color:rgba(255,255,255,.65)}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:14px}
+.tile{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:#0d1714;cursor:zoom-in}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(8,14,12,.85));color:#fff;font-size:14px;font-weight:600;text-align:left}
+.tile:hover img{transform:scale(1.06)}
+.tile:nth-child(1){grid-column:span 2;grid-row:span 3}
+.tile:nth-child(2){grid-column:span 2;grid-row:span 2}
+.tile:nth-child(3){grid-column:span 2;grid-row:span 2}
+.tile:nth-child(4){grid-column:span 2;grid-row:span 1}
+.tile:nth-child(5){grid-column:span 2;grid-row:span 1}
+.works-more{margin-top:28px;color:rgba(255,255,255,.7);font-size:15px}
+.works-more a{color:var(--gold2)}
+
+/* ---------- Cómo trabajamos ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink);counter-reset:s}
+.step{padding:26px 26px 6px 0}
+.step+.step{padding-left:26px;border-left:1px solid var(--line)}
+.step b{display:block;font:600 44px/1 var(--display);color:var(--gold);letter-spacing:-.04em}
+.step h3{margin:18px 0 8px;font-size:19px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+
+/* ---------- Cierre y pie ---------- */
+.closing{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;background:var(--sand)}
+.closing h2{margin:0;font:600 clamp(32px,4vw,52px)/1 var(--display);letter-spacing:-.04em;max-width:620px}
+.closing .btn-wa{width:auto;padding:0 30px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:24px var(--gutter);background:var(--ink);color:#ffffff90;font-size:13px}
+footer a{color:var(--gold2);text-decoration:none}
+.footer-brand{display:flex;align-items:center;gap:14px}
+.footer-brand .logo-shine img{width:84px;height:auto}
+
+.whatsapp-float{position:fixed;z-index:8;right:24px;bottom:24px;display:grid;width:60px;height:60px;place-items:center;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 8px 26px rgba(37,211,102,.45);transition:transform .25s}
+.whatsapp-float:hover{transform:translateY(-3px)}
+.whatsapp-float svg,.btn-wa svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.whatsapp-float svg{width:31px;height:31px}
+.whatsapp-float svg path+path,.btn-wa svg path+path{fill:#fff;stroke:none}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(6,10,9,.94);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:92vw;max-height:84vh;border-radius:8px}
+.lb button{position:absolute;top:18px;right:18px;width:46px;height:46px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+
+/* Aparición suave al hacer scroll (solo una vez por bloque) */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav{gap:18px;font-size:14px}
+  .studio{grid-template-columns:1fr}
+  .desk{position:relative;top:0;min-height:0;order:-1}
+  .steps{grid-template-columns:1fr 1fr}.step:nth-child(3){padding-left:0;border-left:0}
+  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(130px,38vw,240px)}
+  .tile:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .tile:nth-child(1){grid-column:span 2;grid-row:span 2}
+}
+@media (max-width:640px){
+  .topbar{padding-top:12px}
+  .brand>span:last-child{display:none}
+  .logo-shine img{width:68px;height:68px}
+  .nav{gap:14px;font-size:13.5px}
+  .hero{padding-bottom:110px}
+  .hero:after{background:linear-gradient(0deg,rgba(22,35,31,.95) 20%,rgba(22,35,31,.55) 70%,rgba(22,35,31,.3))}
+  .hero-hint{display:none}
+  .crop.tl,.crop.tr{top:100px}
+  .types{grid-template-columns:repeat(2,1fr)}
+  .desk{padding:44px 26px 64px}
+  .steps{grid-template-columns:1fr}.step,.step+.step{padding:22px 0 8px;border-left:0}.step+.step{border-top:1px solid var(--line)}
+  .whatsapp-float{right:16px;bottom:16px;width:56px;height:56px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo-shine"><img src="assets/logo-leo.png" alt="Logo de Leo Administrador IT"></span><span>Leo Administrador IT<small>Diseño gráfico</small></span></a>
+  <nav class="nav" aria-label="Navegación"><a href="index.html">Inicio</a><a href="#armador">Armá el tuyo</a><a href="#trabajos">Trabajos</a></nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="halftone" aria-hidden="true"></canvas>
+  <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+  <div class="hero-inner">
+    <h1 id="hero-title"><span>Contame</span><span>tu idea.</span><span class="ink">Yo la diseño.</span></h1>
+    <p>Tarjetas personales, invitaciones, flyers y logos, listos para imprimir o compartir por WhatsApp. Probá acá mismo cómo quedaría el tuyo.</p>
+    <div class="actions"><a class="btn btn-gold" href="#armador">Armar mi diseño</a><a class="btn btn-line" href="#trabajos">Ver trabajos</a></div>
+  </div>
+  <p class="hero-hint" aria-hidden="true">Mové el mouse sobre la trama</p>
+  <div class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></div>
+</section>
+
+<section class="builder" id="armador" aria-labelledby="builder-title">
+  <div class="sec-head rv"><h2 id="builder-title">Armá una vista previa en un minuto.</h2><p>Elegí qué necesitás, escribí tus datos y mirá cómo cambia. Cuando te guste, me lo mandás por WhatsApp y hago el diseño final a tu medida.</p></div>
+  <div class="studio">
+    <form class="controls rv" id="form" autocomplete="off" onsubmit="return false">
+      <div>
+        <span class="group-title" id="lbl-type">¿Qué necesitás?</span>
+        <div class="types" role="group" aria-labelledby="lbl-type">
+          <button class="type" type="button" data-t="tarjeta" aria-pressed="true"><svg viewBox="0 0 32 32"><rect x="3" y="8" width="26" height="16" rx="2"/><circle cx="10" cy="16" r="3"/><path d="M16 14h9M16 18h6"/></svg>Tarjeta</button>
+          <button class="type" type="button" data-t="invitacion" aria-pressed="false"><svg viewBox="0 0 32 32"><rect x="7" y="3" width="18" height="26" rx="2"/><path d="M16 8l1.6 3.2 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.5z"/><path d="M11 23h10"/></svg>Invitación</button>
+          <button class="type" type="button" data-t="flyer" aria-pressed="false"><svg viewBox="0 0 32 32"><rect x="7" y="3" width="18" height="26" rx="1"/><path d="M11 8h10M11 12h7"/><rect x="7" y="22" width="18" height="7"/></svg>Flyer</button>
+          <button class="type" type="button" data-t="logo" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/><path d="M12.5 20V12h3.5a2.5 2.5 0 0 1 0 5h-3.5"/></svg>Logo</button>
+        </div>
+      </div>
+      <div class="fields" id="fields"></div>
+      <div>
+        <span class="group-title" id="lbl-pal">Colores</span>
+        <div class="swatches" id="swatches" role="group" aria-labelledby="lbl-pal"></div>
+      </div>
+      <div>
+        <span class="group-title" id="lbl-sty">Estilo</span>
+        <div class="styles" role="group" aria-labelledby="lbl-sty">
+          <button class="style-btn" type="button" data-s="elegante" aria-pressed="true">Elegante</button>
+          <button class="style-btn" type="button" data-s="moderno" aria-pressed="false">MODERNO</button>
+          <button class="style-btn" type="button" data-s="divertido" aria-pressed="false">Divertido</button>
+        </div>
+      </div>
+      <a class="btn btn-wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.2L3 20l1.2-4.7a8.3 8.3 0 1 1 16-3.6Z"/><path d="M8.5 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.9 1.8.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .2-.1.9-.6 1.3-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.3-1.8-1.3-1.2-2-2.5-2.2-3.4-.2-.8.1-1.5.5-2Z"/></svg>Pedir este diseño por WhatsApp</a>
+      <p class="note">La vista previa es una guía. El diseño final lo hago a mano, con tus fotos, tu logo y los cambios que quieras.</p>
+    </form>
+
+    <div class="desk" aria-label="Vista previa del diseño">
+      <div class="sheet-wrap"><div class="sheet" id="sheet"><span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span><span class="mark br"></span><div class="art" id="art" aria-live="polite"></div></div></div>
+      <div class="desk-meta"><span id="size">Tarjeta personal, 9 × 5 cm</span><span class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="trabajos" aria-labelledby="works-title">
+  <div class="sec-head rv"><h2 id="works-title">Algunos diseños que ya hice.</h2><p>Cada uno pensado para una persona o un negocio en particular. Tocá una imagen para verla en grande.</p></div>
+  <div class="mosaic rv">
+    <button class="tile" type="button" data-src="assets/galeria/diseno-15-anos.jpg"><img src="assets/galeria/diseno-15-anos-mini.jpg" alt="Invitación de 15 años con flores y mariposa" loading="lazy"><figcaption>Invitación de 15 años</figcaption></button>
+    <button class="tile" type="button" data-src="assets/galeria/diseno-logo-aromas.jpg"><img src="assets/galeria/diseno-logo-aromas-mini.jpg" alt="Logo para emprendimiento de aromas" loading="lazy"><figcaption>Logo para emprendimiento</figcaption></button>
+    <button class="tile" type="button" data-src="assets/galeria/diseno-flyer-servicio.jpg"><img src="assets/galeria/diseno-flyer-servicio-mini.jpg" alt="Flyer de servicio técnico" loading="lazy"><figcaption>Flyer de servicio técnico</figcaption></button>
+    <button class="tile" type="button" data-src="assets/galeria/diseno-iconos.jpg"><img src="assets/galeria/diseno-iconos-mini.jpg" alt="Íconos y piezas gráficas" loading="lazy"><figcaption>Íconos y piezas gráficas</figcaption></button>
+    <button class="tile" type="button" data-src="assets/galeria/diseno-baby-shower.jpg"><img src="assets/galeria/diseno-baby-shower-mini.jpg" alt="Invitación de baby shower" loading="lazy"><figcaption>Invitación de baby shower</figcaption></button>
+  </div>
+  <p class="works-more rv">Más trabajos de reparación y diseño en la <a href="index.html#galeria">galería del sitio</a>.</p>
+</section>
+
+<section class="process" aria-labelledby="process-title">
+  <div class="sec-head rv"><h2 id="process-title">Así trabajamos.</h2></div>
+  <div class="steps rv">
+    <div class="step"><b>1</b><h3>Me contás qué querés</h3><p>Con la vista previa o con un mensaje. Si tenés fotos, logo o un ejemplo que te guste, mandámelos.</p></div>
+    <div class="step"><b>2</b><h3>Te paso una propuesta</h3><p>Armo el primer diseño y te lo envío por WhatsApp para que lo veas.</p></div>
+    <div class="step"><b>3</b><h3>Ajustamos los detalles</h3><p>Cambiamos colores, textos o lo que haga falta hasta que quede como lo imaginaste.</p></div>
+    <div class="step"><b>4</b><h3>Lo recibís listo</h3><p>En digital para compartir o preparado para imprimir.</p></div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="close-title">
+  <h2 id="close-title" class="rv">¿Tenés un evento o un negocio que necesita su diseño?</h2>
+  <a class="btn btn-wa rv" href="https://wa.me/5493782503432?text=Hola%20Leo%2C%20quiero%20consultar%20por%20un%20dise%C3%B1o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.2L3 20l1.2-4.7a8.3 8.3 0 1 1 16-3.6Z"/><path d="M8.5 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.9 1.8.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .2-.1.9-.6 1.3-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.3-1.8-1.3-1.2-2-2.5-2.2-3.4-.2-.8.1-1.5.5-2Z"/></svg>Escribime por WhatsApp</a>
+</section>
+</main>
+
+<footer><div class="footer-brand"><span class="logo-shine"><img src="assets/logo-leo.png" alt="Logo de Leo Administrador IT" width="84" height="87"></span><span>© Leo Administrador IT. Servicio técnico, insumos y diseño gráfico.</span></div><a href="index.html">Volver al inicio</a></footer>
+
+<a class="whatsapp-float" href="https://wa.me/5493782503432" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.2L3 20l1.2-4.7a8.3 8.3 0 1 1 16-3.6Z"/><path d="M8.5 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.9 1.8.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .2-.1.9-.6 1.3-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.3-1.8-1.3-1.2-2-2.5-2.2-3.4-.2-.8.1-1.5.5-2Z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Diseño ampliado"><img id="lb-img" alt=""><button type="button" aria-label="Cerrar">✕</button></div>
+
+<script>
+/* ---------- Trama CMYK interactiva de la portada ---------- */
+(()=>{const cv=document.getElementById('halftone');if(!cv)return;const ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,mx=-9999,my=-9999,tx=-9999,ty=-9999,t=0,raf,visible=true;
+const inks=[{c:'20,166,220',a:15},{c:'216,50,127',a:75},{c:'244,197,31',a:0}];
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function field(x,y){ // "imagen" de fondo: ondas suaves que se mueven
+  const nx=x/W,ny=y/H;
+  let v=.5+.5*Math.sin(nx*5.2+t*.6)*Math.cos(ny*4.1-t*.45);
+  v=v*.55+.45*(.5+.5*Math.sin((nx+ny)*7-t*.8));
+  v*=Math.min(1,nx*1.6+.15); // más denso a la derecha, deja aire al texto
+  const d=Math.hypot(x-mx,y-my);v+=Math.max(0,1-d/200)*.6; // el mouse "carga" tinta
+  return Math.min(1,v);
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+  const step=W<640?15:18;
+  inks.forEach((ink,i)=>{const ang=ink.a*Math.PI/180,cs=Math.cos(ang),sn=Math.sin(ang);
+    ctx.fillStyle=`rgba(${ink.c},.5)`;
+    const R=Math.hypot(W,H);
+    for(let u=-R;u<R;u+=step){for(let v=-R;v<R;v+=step){
+      const x=W/2+u*cs-v*sn,y=H/2+u*sn+v*cs;if(x<-step||y<-step||x>W+step||y>H+step)continue;
+      const val=field(x+i*9,y-i*7);const r=val*step*.52;if(r<.6)continue;
+      ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}}
+  });
+  ctx.globalCompositeOperation='source-over';
+}
+function loop(){mx+=(tx-mx)*.12;my+=(ty-my)*.12;t+=.012;draw();raf=visible?requestAnimationFrame(loop):0}
+size();addEventListener('resize',()=>{size();if(reduce)draw()});
+const hero=cv.parentElement;
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top});
+hero.addEventListener('pointerleave',()=>{tx=ty=-9999});
+if(reduce){draw();return}
+new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible&&!raf)loop()}).observe(hero);
+})();
+
+/* ---------- Armador de vista previa ---------- */
+(()=>{
+const PAL=[
+ {n:'Dorado',bg:'#16231f',fg:'#f7f6f1',ac:'#c9a25a'},
+ {n:'Lavanda',bg:'#f7f1fb',fg:'#47295f',ac:'#a678c9'},
+ {n:'Rosa',bg:'#fff3f4',fg:'#74213f',ac:'#e27a96'},
+ {n:'Océano',bg:'#0f2b46',fg:'#eef6fb',ac:'#52b8de'},
+ {n:'Bosque',bg:'#f2f5ee',fg:'#1f3a2a',ac:'#73a457'},
+ {n:'Fuego',bg:'#1e1e1e',fg:'#ffffff',ac:'#ff6b3d'}];
+const TYPES={
+ tarjeta:{label:'Tarjeta personal',size:'Tarjeta personal, 9 × 5 cm',w:'560px',ar:'9/5',fields:[
+   ['nombre','Tu nombre o el de tu negocio','Leo Centurión'],['rubro','Rubro o profesión','Servicio técnico'],['tel','Teléfono','3782-503432'],['extra','Instagram, web o dirección','Vidal 791, Saladas']]},
+ invitacion:{label:'Invitación',size:'Invitación digital o impresa, 10 × 12,5 cm',w:'400px',ar:'4/5',fields:[
+   ['evento','Evento',['15 años','Cumpleaños','Baby shower','Casamiento','Bautismo','Otro']],['nombre','Nombre de quien festeja','Valentina'],['fecha','Fecha y hora','Sábado 14 de marzo, 21 h'],['lugar','Lugar','Salón Los Aromos']]},
+ flyer:{label:'Flyer',size:'Flyer A5, 14,8 × 21 cm',w:'380px',ar:'1/1.414',fields:[
+   ['titulo','Nombre del negocio o título','Pizzería Don Leo'],['mensaje','Mensaje principal','2 grandes por $15.000'],['detalle','Detalles (separados por coma)','Delivery gratis, Todos los días, Desde las 20 h'],['tel','Teléfono o WhatsApp','3782-503432']]},
+ logo:{label:'Logo',size:'Logo, formato cuadrado',w:'420px',ar:'1/1',fields:[
+   ['marca','Nombre de la marca','Aromas del Sur'],['eslogan','Eslogan (opcional)','Velas y difusores']]}
+};
+const state={type:'tarjeta',pal:0,style:'elegante',data:{}};
+const $=s=>document.querySelector(s),fieldsEl=$('#fields'),art=$('#art'),sheet=$('#sheet'),send=$('#send');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const initials=s=>(s.trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('')||'L').toUpperCase();
+
+// swatches
+$('#swatches').innerHTML=PAL.map((p,i)=>`<button class="swatch" type="button" aria-label="${p.n}" title="${p.n}" aria-pressed="${i===0}" data-p="${i}" style="--a:${p.bg};--b:${p.ac}"></button>`).join('');
+
+function buildFields(){
+  const T=TYPES[state.type];
+  fieldsEl.innerHTML=T.fields.map(([k,l,d])=>{
+    const v=state.data[state.type+k];
+    if(Array.isArray(d))return `<div class="field"><label for="f-${k}">${l}</label><select id="f-${k}" data-k="${k}">${d.map(o=>`<option${(v||d[0])===o?' selected':''}>${o}</option>`).join('')}</select></div>`;
+    return `<div class="field"><label for="f-${k}">${l}</label><input id="f-${k}" data-k="${k}" maxlength="48" placeholder="${esc(d)}" value="${esc(v??d)}"></div>`;
+  }).join('');
+}
+const val=k=>{const T=TYPES[state.type];const f=T.fields.find(x=>x[0]===k);const v=state.data[state.type+k];return (v??(Array.isArray(f[2])?f[2][0]:f[2]))||''};
+
+const ORN_ELEG=`<svg class="orn" viewBox="0 0 200 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M100 20c-12-14-30-14-40-4s-4 20 6 18 8-12 0-14M100 20c12-14 30-14 40-4s4 20-6 18-8-12 0-14"/><path d="M8 20h44M148 20h44"/><circle cx="100" cy="20" r="3" fill="currentColor"/></svg>`;
+function dots(n,seed){let s=seed,o='';const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++){const z=2+r()*5;o+=`<i style="left:${r()*100}%;top:${r()*100}%;width:${z}cqw;height:${z}cqw;opacity:${.35+r()*.6}"></i>`}return `<div class="fill dots">${o}</div>`}
+
+function render(animate){
+  const p=PAL[state.pal],T=TYPES[state.type],st=state.style;
+  sheet.style.setProperty('--w',T.w);sheet.style.setProperty('--ar',T.ar);
+  art.style.setProperty('--bg',p.bg);art.style.setProperty('--fg',p.fg);art.style.setProperty('--ac',p.ac);
+  art.className='art f-'+st;
+  let h='';
+  if(state.type==='tarjeta'){
+    h=`<div class="card"><div class="side"><div class="mono t-head">${esc(initials(val('nombre')))}</div></div><div class="main"><p class="name t-${st==='elegante'?'title':'head'}">${esc(val('nombre'))}</p><p class="role t-body">${esc(val('rubro'))}</p><span class="rule"></span><p class="info t-body">${esc(val('tel'))}<br>${esc(val('extra'))}</p></div></div>`;
+  }else if(state.type==='invitacion'){
+    const ev=val('evento'),num=(ev.match(/\d+/)||[''])[0];
+    if(st==='moderno')h=`<div class="inv"><div class="stripe"></div>${num?`<p class="big t-head">${num}</p>`:''}<p class="ev t-body t-ac">${esc(num?'Mis '+ev:ev)}</p><p class="name t-head">${esc(val('nombre'))}</p><p class="date t-body">${esc(val('fecha'))}</p><p class="place t-body">${esc(val('lugar'))}</p></div>`;
+    else h=`${st==='divertido'?dots(26,ev.length*7+3):''}<div class="inv center">${st==='elegante'?'<span class="ring"></span>'+ORN_ELEG:''}${num&&st==='divertido'?`<p class="big t-head">${num}</p>`:''}<p class="ev t-body">${esc(num?'Mis '+ev:ev)}</p><p class="name t-title">${esc(val('nombre'))}</p><p class="date t-body">${esc(val('fecha'))}</p><p class="place t-body">${esc(val('lugar'))}</p></div>`;
+  }else if(state.type==='flyer'){
+    const items=val('detalle').split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);
+    h=`<div class="fly">${st==='divertido'?dots(14,9):''}<div class="top"><span class="kick t-body">${esc(st==='elegante'?'Te esperamos':'¡Aprovechá!')}</span><p class="title t-${st==='elegante'?'title':'head'}">${esc(val('titulo'))}</p><p class="msg t-head t-ac">${esc(val('mensaje'))}</p><p class="list t-body">${items.map(esc).join('<br>')}</p></div><div class="band t-body"><span>Pedidos al</span><b class="t-head">${esc(val('tel'))}</b></div></div>`;
+  }else{
+    h=`${st==='divertido'?dots(10,4):''}<div class="logo"><div class="emb t-${st==='elegante'?'title':'head'}">${esc(initials(val('marca')).slice(0,st==='elegante'?2:1))}</div><div><p class="name t-head">${esc(val('marca'))}</p>${val('eslogan')?`<p class="tag t-body" style="margin-top:2cqw">${esc(val('eslogan'))}</p>`:''}</div></div>`;
+  }
+  art.innerHTML=h;
+  if(animate){art.classList.remove('swap');void art.offsetWidth;art.classList.add('swap')}
+  $('#size').textContent=T.size;
+  // mensaje de WhatsApp
+  const lines=[`Hola Leo! Quiero pedir un diseño:`,`• Tipo: ${T.label}`,...T.fields.map(([k,l])=>val(k)?`• ${l}: ${val(k)}`:'').filter(Boolean),`• Colores: ${p.n}`,`• Estilo: ${st[0].toUpperCase()+st.slice(1)}`];
+  send.href='https://wa.me/5493782503432?text='+encodeURIComponent(lines.join('\n'));
+}
+
+document.querySelectorAll('.type').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));state.type=b.dataset.t;buildFields();render(true)}));
+document.querySelectorAll('.style-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.style-btn').forEach(x=>x.setAttribute('aria-pressed',x===b));state.style=b.dataset.s;render(true)}));
+$('#swatches').addEventListener('click',e=>{const b=e.target.closest('.swatch');if(!b)return;
+  document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',x===b));state.pal=+b.dataset.p;render(true)});
+fieldsEl.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;state.data[state.type+k]=e.target.value;render(false)});
+buildFields();render(false);
+if(document.fonts)document.fonts.ready.then(()=>render(false));
+})();
+
+/* ---------- Trabajos: ver en grande ---------- */
+(()=>{const lb=document.getElementById('lb'),img=document.getElementById('lb-img');
+const close=()=>{lb.classList.remove('open');document.body.style.overflow=''};
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{img.src=t.dataset.src;img.alt=t.querySelector('img').alt;lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('button').focus()}));
+lb.addEventListener('click',e=>{if(e.target!==img)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+})();
+
+/* ---------- Aparición al hacer scroll ---------- */
+(()=>{const n=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){n.forEach(x=>x.classList.add('on'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});n.forEach(x=>io.observe(x))})();
+</script>
+</body></html>
