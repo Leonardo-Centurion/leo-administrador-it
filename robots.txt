@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leo-administrador-it.netlify.app/sitemap.xml
