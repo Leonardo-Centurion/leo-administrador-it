@@ -64,6 +64,51 @@ footer{padding-top:24px;padding-bottom:24px}
 .card-scene:hover .biz-card--navy{transform:translate(0,18%) rotate(0deg) translateZ(60px) scale(1.06);box-shadow:0 30px 60px rgba(0,0,0,.55)}
 @media(max-width:760px){.card-scene{min-height:360px}.card-stack{width:min(320px,70%)}}
 @media(prefers-reduced-motion:reduce){.biz-card,.biz-card:after{animation:none}}
+/* Galería: Mis trabajos */
+.gallery{position:relative;padding:clamp(76px,9vw,118px) var(--gutter);background:var(--ink);color:var(--paper);overflow:hidden}
+.gallery:before{position:absolute;inset:-30% -10% auto auto;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(197,154,80,.16),transparent 65%);content:"";pointer-events:none}
+.gallery-head{position:relative;display:flex;align-items:end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.gallery-head h2{margin:0;color:var(--paper);font:500 clamp(38px,5.2vw,68px)/.98 var(--display);letter-spacing:-.045em}
+.gallery-head h2 span{color:var(--gold2)}
+.gallery-head p{max-width:380px;margin:0;color:rgba(247,246,241,.66);font-size:15px;line-height:1.6}
+.g-tabs{position:relative;display:inline-flex;gap:4px;padding:5px;margin-bottom:30px;border:1px solid rgba(247,246,241,.14);border-radius:999px;background:rgba(255,255,255,.04);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.g-tabs::-webkit-scrollbar{display:none}
+.g-tab{position:relative;z-index:1;flex:none;padding:11px 18px;border:0;border-radius:999px;background:none;color:rgba(247,246,241,.7);font:600 13px/1 var(--sans);letter-spacing:.02em;cursor:pointer;transition:color .3s}
+.g-tab b{margin-left:6px;font-weight:600;font-size:11px;opacity:.6}
+.g-tab:hover{color:#fff}
+.g-tab.active{color:var(--ink)}
+.g-pill{position:absolute;z-index:0;top:5px;bottom:5px;left:0;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 6px 22px rgba(197,154,80,.35);transition:transform .45s cubic-bezier(.65,0,.25,1.2),width .45s cubic-bezier(.65,0,.25,1.2)}
+.g-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g-item{position:relative;aspect-ratio:3/4;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0d1714;cursor:zoom-in;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.g-item.show{opacity:1;transform:none}
+.g-item[hidden]{display:none}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.g-item:after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,14,12,.88));content:"";transition:opacity .4s}
+.g-cap{position:absolute;z-index:1;left:14px;right:14px;bottom:13px;text-align:left;transition:transform .45s}
+.g-cap span{display:inline-block;margin-bottom:6px;padding:4px 9px;border-radius:999px;background:rgba(247,246,241,.16);backdrop-filter:blur(6px);color:#fff;font:700 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.g-item[data-cat=diseno] .g-cap span{background:var(--gold);color:var(--ink)}
+.g-cap strong{display:block;color:#fff;font:600 14.5px/1.25 var(--sans)}
+.g-zoom{position:absolute;z-index:1;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(247,246,241,.92);color:var(--ink);font-size:17px;opacity:0;transform:scale(.6) rotate(-45deg);transition:.35s cubic-bezier(.2,.8,.2,1.4)}
+@media (hover:hover){.g-item:hover{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(226,199,142,.45)}.g-item:hover img{transform:scale(1.09);filter:saturate(1.15)}.g-item:hover .g-zoom{opacity:1;transform:none}.g-item:hover .g-cap{transform:translateY(-4px)}}
+.g-item:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.g-more{display:flex;margin:34px auto 0;padding:14px 26px;border:1px solid rgba(226,199,142,.5);border-radius:999px;background:none;color:var(--gold2);font:600 14px/1 var(--sans);cursor:pointer;transition:.3s}
+.g-more:hover{background:var(--gold2);color:var(--ink)}
+.g-more[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(6,10,9,.94);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lb.open{opacity:1;visibility:visible}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:92vw}
+.lb img{max-width:92vw;max-height:80vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.94);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.lb.open img{transform:none}
+.lb img.swap{opacity:0;transform:scale(.97)}
+.lb figcaption{color:#fff;font:600 15px/1.3 var(--sans);text-align:center}
+.lb figcaption span{display:block;margin-bottom:5px;color:var(--gold2);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.lb-btn{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer;transition:.25s}
+.lb-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.lb-prev{left:22px;top:50%;margin-top:-26px}.lb-next{right:22px;top:50%;margin-top:-26px}.lb-close{top:20px;right:20px;width:46px;height:46px}
+.lb-count{position:absolute;top:32px;left:26px;color:rgba(255,255,255,.6);font:600 12px/1 var(--sans);letter-spacing:.12em}
+@media (max-width:980px){.g-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g-cap{left:10px;right:10px;bottom:10px}.g-cap strong{font-size:12.5px}.g-tab{padding:10px 14px;font-size:12px}.lb-prev,.lb-next{top:auto;bottom:22px;margin:0}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}.lb img{max-height:70vh}}
+@media (prefers-reduced-motion:reduce){.g-item,.g-item img,.g-pill,.lb img{transition:none}}
 /* Logo nuevo: encabezado y pie */
 .brand-logo{width:104px;height:104px}
 footer{align-items:center}
@@ -75,7 +120,7 @@ footer{align-items:center}
 </style>
 </head>
 <body><div class="scroll-progress" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="#inicio"><span class="logo-shine"><img class="brand-logo" src="assets/logo-leo.png" alt="Logo de Leo Administrador IT"></span><span>Leo Administrador IT<small>Servicio técnico · Insumos</small></span></a><div class="top-right"><nav class="nav" aria-label="Navegación"><a href="#servicios">Servicios</a><a href="#catalogo">Insumos</a><a href="#contacto">Contacto</a></nav><button class="contrast" id="contrast" type="button" aria-label="Ajustar luz de portada">Ajustar luz</button></div></header>
+<header class="topbar"><a class="brand" href="#inicio"><span class="logo-shine"><img class="brand-logo" src="assets/logo-leo.png" alt="Logo de Leo Administrador IT"></span><span>Leo Administrador IT<small>Servicio técnico · Insumos</small></span></a><div class="top-right"><nav class="nav" aria-label="Navegación"><a href="#servicios">Servicios</a><a href="#catalogo">Insumos</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></nav><button class="contrast" id="contrast" type="button" aria-label="Ajustar luz de portada">Ajustar luz</button></div></header>
 <main>
 <section class="hero" id="inicio"><video class="hero-video motion-video" id="hero-video" muted="" loop="" playsinline="" preload="none" poster="assets/placa-madre.jpg" aria-hidden="true"><source src="assets/motherboard-loop.mp4" type="video/mp4"></video><div class="hero-inner"><div class="reveal"><p class="eyebrow">Soporte, repuestos y cuidado técnico</p><h1><span class="title-line" data-delay="0.08">Tecnología</span><br><em class="title-line" data-delay="0.42">en buenas</em><br><em class="title-line" data-delay="0.72">manos.</em></h1><p class="hero-copy">Insumos informáticos originales a pedido y servicio técnico para computadoras e impresoras. Te ayudamos a elegir lo que funciona con tus equipos.</p><div class="actions"><a class="button gold-button" href="https://wa.me/5493782503432?text=Hola%2C%20quiero%20consultar%20por%20un%20producto%20para%20comprar." target="_blank" rel="noopener">Comprar ahora <span aria-hidden="true">↗</span></a><a class="button outline-button" href="https://wa.me/5493782503432?text=Hola%2C%20quisiera%20solicitar%20un%20presupuesto%20gratis." target="_blank" rel="noopener">Solicitar presupuesto gratis</a></div></div><div class="hero-index">Leo Administrador IT <span>01 — 03</span></div></div><div class="scroll-cue">Deslizá para explorar</div></section>
 <section class="facts"><div class="section-head reveal"><div><p class="eyebrow">Antes de elegir</p><h2>Tres cosas que<br><span>te conviene saber.</span></h2></div><p class="section-note">Un buen resultado empieza con datos claros sobre tu equipo y el uso que necesitás darle.</p></div><div class="fact-grid"><article class="fact reveal"><span class="fact-number">01 / Compatibilidad</span><h3>Revisá el modelo exacto</h3><p>Conectores, medidas y especificaciones: confirmar esos datos antes de comprar evita incompatibilidades.</p></article><article class="fact reveal"><span class="fact-number">02 / Rendimiento</span><h3>Pensá en el uso a largo plazo</h3><p>Un insumo de baja calidad puede afectar el equipo. Mirá el rendimiento y la compatibilidad, además del precio.</p></article><article class="fact reveal"><span class="fact-number">03 / A pedido</span><h3>Elegí con el catálogo</h3><p>Te enviamos marcas y precios para que elijas la opción adecuada para tus necesidades.</p></article></div></section>
@@ -96,6 +141,8 @@ footer{align-items:center}
   <div class="biz-card biz-card--navy"><div class="bc-top"><img src="assets/logo-leo.png" alt="" class="bc-logo"><span class="bc-tag">Insumos</span></div><div class="bc-name">Tecnología<br><em>en buenas manos.</em></div><div class="bc-foot"><span>WhatsApp 3782-503432</span><span>leo-administrador-it.netlify.app</span></div></div>
 </div>
 </div><div class="catalog-copy reveal"><p class="eyebrow">Diseño gráfico</p><h2>Ideas que<br>se vuelven tarjeta.</h2><p>Creación de tarjetas, invitaciones y piezas gráficas. También podés pedir el catálogo de insumos y elegir entre distintas marcas y precios.</p><a class="button dark-button" href="https://wa.me/5493782503432?text=Hola%2C%20quiero%20consultar%20por%20creaci%C3%B3n%20de%20tarjetas%20o%20dise%C3%B1o%20gr%C3%A1fico." target="_blank" rel="noopener">Consultar por diseño <span aria-hidden="true">↗</span></a></div></section>
+<section class="gallery" id="galeria" aria-labelledby="gallery-title"><div class="gallery-head reveal"><div><p class="eyebrow">Galería</p><h2 id="gallery-title">Mis trabajos,<br><span>de cerca.</span></h2></div><p>Reparaciones reales de impresoras y computadoras, y diseños hechos a medida. Tocá cualquier foto para verla en grande.</p></div><div class="g-tabs reveal" role="tablist" aria-label="Filtrar trabajos"><span class="g-pill" aria-hidden="true"></span><button class="g-tab active" type="button" role="tab" data-f="all">Todos</button><button class="g-tab" type="button" role="tab" data-f="pc">Computadoras</button><button class="g-tab" type="button" role="tab" data-f="imp">Impresoras</button><button class="g-tab" type="button" role="tab" data-f="diseno">Diseño gráfico</button></div><div class="g-grid" id="g-grid"></div><button class="g-more" id="g-more" type="button">Ver más trabajos ↓</button></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true"><span class="lb-count" id="lb-count"></span><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><button class="lb-btn lb-close" type="button" aria-label="Cerrar">✕</button><button class="lb-btn lb-prev" type="button" aria-label="Anterior">‹</button><button class="lb-btn lb-next" type="button" aria-label="Siguiente">›</button></div>
 <section class="faq" id="preguntas" aria-labelledby="faq-title">
   <div class="faq-heading"><p class="eyebrow">Información útil</p><h2 id="faq-title">Preguntas<br>frecuentes.</h2></div>
   <div class="faq-list">
@@ -276,4 +323,33 @@ if ('serviceWorker' in navigator) {
 .faq-answer{padding:0 40px 18px 0;color:var(--muted);font-size:14px;line-height:1.7}
 .faq-answer p{max-width:570px;margin:0}
 @media(max-width:760px){.faq{grid-template-columns:1fr;gap:28px}}</style>
+<script>
+(()=>{const G='assets/galeria/',L={pc:'Computadoras',imp:'Impresoras',diseno:'Diseño gráfico'};
+const W=[['imp','imp-13','Cabezal desmontado para limpieza'],['diseno','diseno-15-anos','Invitación de 15 años'],['imp','imp-02','Limpieza ultrasónica del cabezal'],['imp','imp-17','Reparación de placa Epson'],['diseno','diseno-logo-aromas','Diseño de logo'],['imp','imp-09','Almohadillas saturadas de tinta'],['imp','imp-16','Cambio de conector USB con soldadura'],['diseno','diseno-flyer-servicio','Flyer de servicio técnico'],['imp','imp-14','Limpieza de cabezal con jeringa'],['imp','imp-04','Desarme de Epson L3210'],['diseno','diseno-iconos','Íconos y piezas gráficas'],['imp','imp-11','Diagnóstico: error 000043 en L3210'],['imp','imp-01','Recarga de cartuchos'],['imp','imp-03','Cabezales Epson limpios'],['diseno','diseno-baby-shower','Invitación de baby shower'],['imp','imp-18','Destapado de inyectores'],['imp','imp-07','Acceso al tanque de almohadillas'],['imp','imp-12','Test de inyectores antes de la limpieza'],['imp','imp-05','Mantenimiento con herramientas de precisión'],['imp','imp-08','Tanque de residuos de tinta'],['imp','imp-10','Diagnóstico por luces de error'],['imp','imp-06','Limpieza de cabezal por software'],['imp','imp-15','Almohadillas nuevas listas para instalar']];
+const grid=document.getElementById('g-grid'),more=document.getElementById('g-more'),tabs=[...document.querySelectorAll('.g-tab')],pill=document.querySelector('.g-pill');
+if(!grid)return;const STEP=window.innerWidth<640?8:12;let filter='all',limit=STEP,list=[];
+grid.innerHTML=W.map(([c,f,t],i)=>`<button class="g-item" type="button" data-cat="${c}" data-i="${i}" aria-label="Ver en grande: ${t}"><img src="${G}${f}-mini.jpg" alt="${t}" loading="lazy" decoding="async" width="700" height="933"><span class="g-zoom" aria-hidden="true">⤢</span><span class="g-cap"><span>${L[c]}</span><strong>${t}</strong></span></button>`).join('');
+const items=[...grid.children];
+// Ocultar pestañas sin fotos y mostrar la cantidad
+tabs.forEach(b=>{const f=b.dataset.f,n=f==='all'?W.length:W.filter(w=>w[0]===f).length;if(!n)b.hidden=true;else b.insertAdjacentHTML('beforeend',`<b>${n}</b>`)});
+const movePill=()=>{const a=tabs.find(b=>b.classList.contains('active'));if(!a)return;pill.style.width=a.offsetWidth+'px';pill.style.transform=`translateX(${a.offsetLeft-5}px)`};
+const render=()=>{list=items.filter(el=>filter==='all'||el.dataset.cat===filter);let k=0;items.forEach(el=>{el.classList.remove('show');el.hidden=true});list.forEach((el,i)=>{if(i<limit){el.hidden=false;const d=(k++)*45;setTimeout(()=>el.classList.add('show'),30+d)}});more.hidden=list.length<=limit};
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-selected',t===b)});filter=b.dataset.f;limit=STEP;movePill();render()}));
+more.addEventListener('click',()=>{limit+=STEP;render()});
+window.addEventListener('resize',movePill);setTimeout(movePill,60);if(document.fonts)document.fonts.ready.then(movePill);
+let started=false;const start=()=>{if(started)return;started=true;render()};
+if('IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){start();o.disconnect()}},{rootMargin:'0px 0px -10% 0px'});o.observe(grid)}else start();
+// Lightbox
+const lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),cnt=document.getElementById('lb-count');let cur=0;
+const show=n=>{cur=(n+list.length)%list.length;const w=W[+list[cur].dataset.i];img.classList.add('swap');const nu=new Image();nu.onload=nu.onerror=()=>{img.src=nu.src;img.alt=w[2];img.classList.remove('swap')};nu.src=G+w[1]+'.jpg';cap.innerHTML=`<span>${L[w[0]]}</span>${w[2]}`;cnt.textContent=`${cur+1} / ${list.length}`};
+const open=el=>{show(list.indexOf(el));lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';lb.querySelector('.lb-close').focus()};
+const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';list[cur]&&list[cur].focus({preventScroll:true})};
+grid.addEventListener('click',e=>{const el=e.target.closest('.g-item');if(el)open(el)});
+lb.querySelector('.lb-prev').onclick=()=>show(cur-1);lb.querySelector('.lb-next').onclick=()=>show(cur+1);lb.querySelector('.lb-close').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let x0=null,y0=0;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(cur+(dx<0?1:-1));else if(dy>90)close();x0=null},{passive:true});
+})();
+</script>
 </body></html>
