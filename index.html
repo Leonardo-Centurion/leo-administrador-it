@@ -19,18 +19,30 @@
 @media(prefers-reduced-motion:reduce){.whatsapp-float:before{animation:none}}
 @media(max-width:480px){.whatsapp-float{right:16px;bottom:84px;width:56px;height:56px}.whatsapp-float svg{width:29px;height:29px}}
 footer{padding-top:24px;padding-bottom:24px}
+/* Logo con brillo */
+.logo-shine{position:relative;display:inline-block;line-height:0;flex:none;isolation:isolate}
+.logo-shine img{animation:logoGlow 4.5s ease-in-out infinite}
+.logo-shine:after{position:absolute;inset:0;content:"";pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 47%,rgba(170,225,255,.6) 52%,transparent 68%) no-repeat;
+  background-size:260% 100%;background-position:150% 0;
+  -webkit-mask:url("assets/logo-leo.png") center/contain no-repeat;mask:url("assets/logo-leo.png") center/contain no-repeat;
+  animation:logoSweep 4.5s ease-in-out infinite}
+.brand:hover .logo-shine:after,.logo-shine--foot:hover:after{animation-duration:1.4s}
+@keyframes logoSweep{0%,55%{background-position:150% 0}85%,100%{background-position:-60% 0}}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 2px 6px #000a) drop-shadow(0 0 0 rgba(60,170,255,0))}70%{filter:drop-shadow(0 2px 6px #000a) drop-shadow(0 0 14px rgba(60,170,255,.75))}}
+@media(prefers-reduced-motion:reduce){.logo-shine img,.logo-shine:after{animation:none}}
 /* Logo nuevo: encabezado y pie */
-.brand-logo{width:72px;height:72px;filter:drop-shadow(0 2px 8px #000a)}
+.brand-logo{width:86px;height:86px}
 footer{align-items:center}
 .footer-brand{display:flex;align-items:center;gap:14px}
-.footer-brand img{width:110px;height:auto;flex:none}
-@media(max-width:760px){.footer-brand img{width:84px}}
-@media(max-width:760px){.brand-logo{width:56px;height:56px}}
+.footer-brand img{width:124px;height:auto;flex:none}
+@media(max-width:760px){.footer-brand img{width:92px}}
+@media(max-width:760px){.brand-logo{width:64px;height:64px}}
 @media(max-width:480px){footer{align-items:flex-start}}
 </style>
 </head>
 <body><div class="scroll-progress" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="#inicio"><img class="brand-logo" src="assets/logo-leo.png" alt="Logo de Leo Administrador IT"><span>Leo Administrador IT<small>Servicio técnico · Insumos</small></span></a><div class="top-right"><nav class="nav" aria-label="Navegación"><a href="#servicios">Servicios</a><a href="#catalogo">Insumos</a><a href="#contacto">Contacto</a></nav><button class="contrast" id="contrast" type="button" aria-label="Ajustar luz de portada">Ajustar luz</button></div></header>
+<header class="topbar"><a class="brand" href="#inicio"><span class="logo-shine"><img class="brand-logo" src="assets/logo-leo.png" alt="Logo de Leo Administrador IT"></span><span>Leo Administrador IT<small>Servicio técnico · Insumos</small></span></a><div class="top-right"><nav class="nav" aria-label="Navegación"><a href="#servicios">Servicios</a><a href="#catalogo">Insumos</a><a href="#contacto">Contacto</a></nav><button class="contrast" id="contrast" type="button" aria-label="Ajustar luz de portada">Ajustar luz</button></div></header>
 <main>
 <section class="hero" id="inicio"><video class="hero-video motion-video" id="hero-video" muted="" loop="" playsinline="" preload="none" poster="assets/placa-madre.jpg" aria-hidden="true"><source src="assets/motherboard-loop.mp4" type="video/mp4"></video><div class="hero-inner"><div class="reveal"><p class="eyebrow">Soporte, repuestos y cuidado técnico</p><h1><span class="title-line" data-delay="0.08">Tecnología</span><br><em class="title-line" data-delay="0.42">en buenas</em><br><em class="title-line" data-delay="0.72">manos.</em></h1><p class="hero-copy">Insumos informáticos originales a pedido y servicio técnico para computadoras e impresoras. Te ayudamos a elegir lo que funciona con tus equipos.</p><div class="actions"><a class="button gold-button" href="https://wa.me/5493782503432?text=Hola%2C%20quiero%20consultar%20por%20un%20producto%20para%20comprar." target="_blank" rel="noopener">Comprar ahora <span aria-hidden="true">↗</span></a><a class="button outline-button" href="https://wa.me/5493782503432?text=Hola%2C%20quisiera%20solicitar%20un%20presupuesto%20gratis." target="_blank" rel="noopener">Solicitar presupuesto gratis</a></div></div><div class="hero-index">Leo Administrador IT <span>01 — 03</span></div></div><div class="scroll-cue">Deslizá para explorar</div></section>
 <section class="facts"><div class="section-head reveal"><div><p class="eyebrow">Antes de elegir</p><h2>Tres cosas que<br><span>te conviene saber.</span></h2></div><p class="section-note">Un buen resultado empieza con datos claros sobre tu equipo y el uso que necesitás darle.</p></div><div class="fact-grid"><article class="fact reveal"><span class="fact-number">01 / Compatibilidad</span><h3>Revisá el modelo exacto</h3><p>Conectores, medidas y especificaciones: confirmar esos datos antes de comprar evita incompatibilidades.</p></article><article class="fact reveal"><span class="fact-number">02 / Rendimiento</span><h3>Pensá en el uso a largo plazo</h3><p>Un insumo de baja calidad puede afectar el equipo. Mirá el rendimiento y la compatibilidad, además del precio.</p></article><article class="fact reveal"><span class="fact-number">03 / A pedido</span><h3>Elegí con el catálogo</h3><p>Te enviamos marcas y precios para que elijas la opción adecuada para tus necesidades.</p></article></div></section>
@@ -54,7 +66,7 @@ footer{align-items:center}
     <details class="faq-item"><summary><span>¿Hacen diseño gráfico?</span><span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Sí, hacemos tarjetas, invitaciones y otras piezas gráficas.</p></div></details>
   </div>
 </section><section class="reviews" id="resenas" aria-labelledby="reviews-title"><div class="reviews-heading reveal"><p class="eyebrow">Opiniones de clientes</p><h2 id="reviews-title">Reseñas</h2></div><div class="reviews-empty reveal"><p>Todavía no hay reseñas publicadas. Cuando agreguemos comentarios, aparecerán aquí.</p></div></section><section class="closing" id="contacto"><div class="closing-main reveal"><p class="eyebrow">Hablemos de lo que necesitás</p><h2>Tu próximo paso,<br><em>con respaldo.</em></h2><div class="actions"><a class="button gold-button" href="https://wa.me/5493782503432?text=Hola%2C%20quiero%20consultar%20por%20un%20producto%20para%20comprar." target="_blank" rel="noopener">Comprar ahora <span aria-hidden="true">↗</span></a><a class="button outline-button" href="https://wa.me/5493782503432?text=Hola%2C%20quisiera%20solicitar%20un%20presupuesto%20gratis." target="_blank" rel="noopener">Solicitar presupuesto gratis</a></div></div><aside class="contact-card"><strong>Atención directa</strong><a href="https://wa.me/5493782503432" target="_blank" rel="noopener">WhatsApp · 3782-503432</a><br>Vidal 791<div class="contact-actions"><a class="button outline-button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vidal%20791%2C%20Barrio%20San%20Jos%C3%A9%2C%20Saladas" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a></div><div class="contact-detail"><strong>Horario</strong><span>Lunes a sábados · 7:00 a 12:00 y 17:00 a 21:00</span></div><div class="contact-detail"><strong>Zona de atención</strong><span>Saladas · Barrio San José</span></div><a class="button outline-button review-button" href="#resenas">Ver reseñas <span aria-hidden="true">↓</span></a></aside></section>
-</main><footer><div class="footer-brand"><img src="assets/logo-leo.png" alt="Logo de Leo Administrador IT" width="110" height="114"><span>© Leo Administrador IT · Servicio técnico e insumos informáticos</span></div><a href="#inicio">Volver arriba ↑</a></footer>
+</main><footer><div class="footer-brand"><span class="logo-shine logo-shine--foot"><img src="assets/logo-leo.png" alt="Logo de Leo Administrador IT" width="124" height="128"></span><span>© Leo Administrador IT · Servicio técnico e insumos informáticos</span></div><a href="#inicio">Volver arriba ↑</a></footer>
 <a class="whatsapp-float" href="https://wa.me/5493782503432" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.2L3 20l1.2-4.7a8.3 8.3 0 1 1 16-3.6Z"></path><path d="M8.5 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.9 1.8.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .2-.1.9-.6 1.3-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.3-1.8-1.3-1.2-2-2.5-2.2-3.4-.2-.8.1-1.5.5-2Z"></path></svg></a>
 <script>
 const title = document.querySelector('.hero h1');
