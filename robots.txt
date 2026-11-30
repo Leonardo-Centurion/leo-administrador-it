@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://leo-administrador-it.netlify.app/sitemap.xml
+Sitemap: https://leonardo-centurion.github.io/leo-administrador-it/sitemap.xml
