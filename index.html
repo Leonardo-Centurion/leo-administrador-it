@@ -413,6 +413,54 @@ html body .catalog-image.card-scene{background-image:url('data:image/svg+xml,%3C
 }
 @keyframes checkPop{40%{transform:scale(1.3)}}
 @media (prefers-reduced-motion:reduce){.fact-check circle,.fact-check path{stroke-dashoffset:0;transition:none}}
+/* Animacion: invitacion que se disena sola */
+.design-live{position:relative;background:#16231f}
+.design-live svg{display:block;width:100%;height:100%;min-height:300px}
+#dl .dl-ui{font:500 11px Montserrat,system-ui,sans-serif;fill:#8fa29a;letter-spacing:.02em}
+#dl .acc-s{stroke:#c59a50;transition:stroke 1s ease}
+#dl .acc-f{fill:#a9823f;transition:fill 1s ease}
+#dl.rose .acc-s{stroke:#c9707f}#dl.rose .acc-f{fill:#b25a6a}
+#dl .leaf{fill:#9db08f;transition:fill 1s ease}
+#dl.rose .leaf{fill:#8faa86}
+#dl .bloom circle{fill:#e9c98f;transition:fill 1s ease}#dl .bloom .core{fill:#c59a50}
+#dl.rose .bloom circle{fill:#f0b8c0}#dl.rose .bloom .core{fill:#c9707f}
+#dl .dl-frame,#dl .stem{stroke-dasharray:100;stroke-dashoffset:100;fill:none;stroke-width:1.6;stroke-linecap:round}
+#dl .dl-frame{stroke-width:1.2}
+#dl.p1 .dl-frame{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.6,.1,.3,1),stroke 1s}
+#dl.p2 .stem{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-out,stroke 1s}
+#dl .leaf,#dl .bloom{opacity:0}
+#dl .bloom{transition:opacity .5s}
+#dl.p2 .leaf{opacity:1;transition:opacity .5s .5s,fill 1s}
+#dl.p2 .bloom{opacity:1;transition:opacity .6s .8s}
+#dl .dl-title{font:400 56px "Great Vibes",cursive;fill:#262622}
+#dl .dl-type{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+#dl.p3 .dl-type{transform:scaleX(1);transition:transform 1.6s steps(10,end)}
+#dl .dl-sel{opacity:0;transition:opacity .3s}
+#dl.p3:not(.p4) .dl-sel{opacity:1}
+#dl .dl-small{font:600 9.5px Montserrat,system-ui,sans-serif;letter-spacing:.28em}
+#dl .dl-date{font:italic 400 16px "Playfair Display",Georgia,serif;fill:#3a3a35}
+#dl .dl-d1,#dl .dl-d2,#dl .dl-d3{opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s,fill 1s}
+#dl.p3 .dl-d1{opacity:1;transform:none}
+#dl.p4 .dl-d2{opacity:1;transform:none}
+#dl.p4 .dl-d3{opacity:1;transform:none;transition-delay:.35s}
+#dl .dl-rule{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+#dl.p4 .dl-rule{transform:scaleX(1);transition:transform .7s .15s,stroke 1s}
+#dl .sw{transform-box:fill-box;transform-origin:center;stroke:#121d19;stroke-width:0;transition:stroke-width .3s,transform .2s}
+#dl:not(.rose) .sw1,#dl.rose .sw2{stroke:#f7f6f1;stroke-width:2}
+#dl.click-sw .sw2{transform:scale(.85)}
+#dl .dl-exp{transform-box:fill-box;transform-origin:center;transition:transform .15s}
+#dl.click-ex .dl-exp{transform:scale(.9)}
+#dl .dl-flash{opacity:0;pointer-events:none}
+#dl.p6 .dl-flash{animation:dlFlash .7s ease-out}
+@keyframes dlFlash{0%{opacity:.85}100%{opacity:0}}
+#dl .dl-toast{opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}
+#dl.p6 .dl-toast{opacity:1;transform:none;transition-delay:.3s}
+#dl .dl-tool{transition:transform .5s cubic-bezier(.5,0,.2,1)}
+#dl .dl-cur{transition:transform 1s cubic-bezier(.55,.05,.25,1)}
+#dl.fade>*:not(rect:first-of-type){}
+.design-live:after{content:"";position:absolute;inset:0;background:#16231f;opacity:0;transition:opacity .6s;pointer-events:none}
+.design-live.fading:after{opacity:1}
+@media (prefers-reduced-motion:reduce){#dl .dl-cur,#dl .dl-sel,#dl .dl-toast{display:none}}
 /* Logo nuevo: encabezado y pie */
 .brand-logo{width:104px;height:104px}
 footer{align-items:center}
@@ -451,7 +499,38 @@ footer{align-items:center}
 <article class="service reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2"></circle><path d="M4.9 19.1a10 10 0 0 1 0-14.2m14.2 0a10 10 0 0 1 0 14.2M8.4 15.6a5 5 0 0 1 0-7.2m7.2 0a5 5 0 0 1 0 7.2"></path></svg><h3>Redes</h3><p>Configuración y soporte para redes cableadas e inalámbricas.</p></article>
 <article class="service reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 9h10m-10 4h6"></path></svg><h3>Almacenamiento</h3><p>Discos y unidades según compatibilidad y capacidad.</p></article>
 <article class="service reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16v12H4zM7 7V4h10v3M8 11h8m-8 4h5"></path></svg><h3>Reparación</h3><p>Mantenimiento de computadoras, notebooks e impresoras.</p></article>
-<a class="service-photo reveal" href="#diseno" aria-label="Ver creación de tarjetas"><img src="assets/tarjetas.jpg" alt="Tarjetas impresas sobre una mesa de diseño"></a></div></section>
+<a class="service-photo design-live reveal" href="#armador" aria-label="Animación: así se diseña una invitación. Ir al armador de diseños"><svg id="dl" viewBox="0 0 540 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="dlg" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#2c3d37"/></pattern>
+<clipPath id="dlt"><rect class="dl-type" x="128" y="150" width="258" height="90"/></clipPath>
+<filter id="dls" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".45"/></filter></defs>
+<rect width="540" height="470" fill="#16231f"/><rect y="34" width="540" height="436" fill="url(#dlg)"/>
+<rect width="540" height="34" fill="#0e1714"/><circle cx="18" cy="17" r="4.5" fill="#d8327f" opacity=".8"/><circle cx="32" cy="17" r="4.5" fill="#f4c51f" opacity=".8"/><circle cx="46" cy="17" r="4.5" fill="#14a6dc" opacity=".8"/>
+<text x="270" y="21" text-anchor="middle" class="dl-ui">invitacion_15.pdf</text>
+<g class="dl-exp"><rect x="456" y="8" width="72" height="19" rx="9.5" fill="#c59a50"/><text x="492" y="21" text-anchor="middle" class="dl-ui" fill="#16231f" style="fill:#16231f;font-weight:600">Exportar</text></g>
+<rect x="0" y="34" width="40" height="436" fill="#121d19"/>
+<rect class="dl-tool" x="8" y="46" width="24" height="24" rx="5" fill="#26372f"/>
+<g fill="none" stroke="#9fb0a8" stroke-width="1.5"><path d="M15 51l9 9-4 .6 2 4-1.6.8-2-4-3.4 2.6z" fill="#9fb0a8" stroke="none"/><path d="M14 88h12M20 88v12"/><path d="M14 132c4-8 8 4 12-4"/><rect x="14" y="166" width="12" height="10"/></g>
+<rect x="476" y="34" width="64" height="436" fill="#121d19"/><text x="508" y="62" text-anchor="middle" class="dl-ui">Color</text>
+<circle class="sw sw1" cx="508" cy="88" r="11" fill="#c59a50"/><circle class="sw sw2" cx="508" cy="122" r="11" fill="#c9707f"/><circle class="sw" cx="508" cy="156" r="11" fill="#7f9c7a"/><circle class="sw" cx="508" cy="190" r="11" fill="#3b5a80"/>
+<g filter="url(#dls)"><rect x="112" y="52" width="290" height="396" fill="#fbf8f1"/></g>
+<rect class="dl-frame acc-s" x="128" y="68" width="258" height="364" fill="none" stroke-width="1.4" pathLength="100"/>
+<g class="dl-flora fl1"><path class="stem acc-s" d="M132 150c18-30 34-52 70-70" pathLength="100"/><path class="stem acc-s" d="M150 112c-6-12-4-22 4-30" pathLength="100"/>
+<ellipse class="leaf" cx="150" cy="122" rx="9" ry="4" transform="rotate(-50 150 122)"/><ellipse class="leaf" cx="170" cy="96" rx="9" ry="4" transform="rotate(-30 170 96)"/><ellipse class="leaf" cx="140" cy="140" rx="8" ry="3.6" transform="rotate(-70 140 140)"/>
+<g class="bloom" transform="translate(202 80)"><circle r="6" cx="0" cy="-7"/><circle r="6" cx="6.6" cy="-2"/><circle r="6" cx="4" cy="6"/><circle r="6" cx="-4" cy="6"/><circle r="6" cx="-6.6" cy="-2"/><circle class="core" r="3.4"/></g></g>
+<g class="dl-flora fl2"><path class="stem acc-s" d="M382 350c-18 30-34 52-70 70" pathLength="100"/><path class="stem acc-s" d="M364 388c6 12 4 22-4 30" pathLength="100"/>
+<ellipse class="leaf" cx="364" cy="378" rx="9" ry="4" transform="rotate(-50 364 378)"/><ellipse class="leaf" cx="344" cy="404" rx="9" ry="4" transform="rotate(-30 344 404)"/><ellipse class="leaf" cx="374" cy="360" rx="8" ry="3.6" transform="rotate(-70 374 360)"/>
+<g class="bloom" transform="translate(312 420)"><circle r="6" cx="0" cy="-7"/><circle r="6" cx="6.6" cy="-2"/><circle r="6" cx="4" cy="6"/><circle r="6" cx="-4" cy="6"/><circle r="6" cx="-6.6" cy="-2"/><circle class="core" r="3.4"/></g></g>
+<text class="dl-small acc-f dl-d1" x="257" y="152" text-anchor="middle">MIS 15 AÑOS</text>
+<text class="dl-title" x="257" y="214" text-anchor="middle" clip-path="url(#dlt)">Invitación</text>
+<g class="dl-sel"><rect x="146" y="166" width="222" height="64" fill="none" stroke="#14a6dc" stroke-width="1" stroke-dasharray="4 3"/><rect x="143" y="163" width="6" height="6" fill="#fff" stroke="#14a6dc"/><rect x="365" y="163" width="6" height="6" fill="#fff" stroke="#14a6dc"/><rect x="143" y="227" width="6" height="6" fill="#fff" stroke="#14a6dc"/><rect x="365" y="227" width="6" height="6" fill="#fff" stroke="#14a6dc"/></g>
+<text class="dl-small acc-f dl-d2" x="257" y="256" text-anchor="middle">UN MOMENTO ESPECIAL</text>
+<line class="dl-rule acc-s" x1="217" y1="276" x2="297" y2="276" stroke-width="1"/>
+<text class="dl-date dl-d3" x="257" y="306" text-anchor="middle">Sábado 14 de diciembre</text>
+<text class="dl-small dl-d3" x="257" y="328" text-anchor="middle" style="fill:#6b6b63">21 H · SALADAS</text>
+<rect class="dl-flash" x="112" y="52" width="290" height="396" fill="#fff"/>
+<g class="dl-toast"><rect x="170" y="420" width="174" height="30" rx="15" fill="#16231f" stroke="#c59a50" stroke-width="1"/><text x="257" y="439.5" text-anchor="middle" class="dl-ui" style="fill:#f7f6f1">Lista para imprimir ✓</text></g>
+<g class="dl-cur"><path d="M0 0v17l4.4-4.2 3 6.6 3-1.4-3-6.4h6z" fill="#fff" stroke="#16231f" stroke-width="1.2" stroke-linejoin="round"/></g>
+</svg></a></div></section>
 <section class="catalog" id="catalogo"><div class="catalog-image card-scene reveal" id="diseno" role="img" aria-label="Tres tarjetas de presentación de Leo Administrador IT en distintos colores">
 <div class="card-stack">
   <div class="biz-card biz-card--gold"><div class="bc-top"><span class="bc-mark">LEO</span><span class="bc-tag">Diseño gráfico</span></div><div class="bc-name">Tarjetas<br>e invitaciones</div><div class="bc-foot"><span>Piezas a medida</span><span>Saladas · Corrientes</span></div></div>
@@ -869,6 +948,33 @@ sec.querySelectorAll('.fact').forEach((f,i)=>{
   f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')});
   f.addEventListener('pointerenter',()=>setN('0'+(i+1)));
 });
+})();
+</script>
+<script>
+(function(){var s=document.getElementById('dl');if(!s)return;var box=s.parentNode,cur=s.querySelector('.dl-cur'),tool=s.querySelector('.dl-tool');
+var final='p1 p2 p3 p4 p5 rose';
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){s.setAttribute('class',final);return;}
+function mv(x,y){cur.style.transform='translate('+x+'px,'+y+'px)';}
+function tl(y){tool.style.transform='translateY('+y+'px)';}
+function add(c){s.classList.add(c);}function rm(c){s.classList.remove(c);}
+var T=[],running=false,vis=false;
+function at(ms,f){T.push(setTimeout(f,ms));}
+function run(){running=true;T.forEach(clearTimeout);T=[];s.setAttribute('class','');box.classList.remove('fading');mv(300,330);tl(0);
+at(300,function(){mv(132,140);tl(118);});
+at(1100,function(){add('p1');});
+at(2000,function(){mv(200,100);add('p2');});
+at(3300,function(){tl(38);mv(160,200);});
+at(4200,function(){add('p3');mv(360,205);});
+at(6100,function(){add('p4');mv(330,320);});
+at(7400,function(){mv(512,128);tl(0);});
+at(8500,function(){add('click-sw');});
+at(8700,function(){rm('click-sw');add('rose');});
+at(9700,function(){mv(500,20);});
+at(10700,function(){add('click-ex');});
+at(10900,function(){rm('click-ex');add('p6');});
+at(14200,function(){box.classList.add('fading');});
+at(14900,function(){running=false;if(vis)run();});}
+if('IntersectionObserver'in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!running)run();},{threshold:.35}).observe(box);}else{run();}
 })();
 </script>
 </body></html>
