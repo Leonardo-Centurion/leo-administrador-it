@@ -17,3 +17,10 @@
   for = "/serviceworker.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+# La página se mudó a GitHub Pages: el link viejo lleva a la dirección nueva
+[[redirects]]
+  from = "/*"
+  to = "https://leonardo-centurion.github.io/leo-administrador-it/:splat"
+  status = 301
+  force = true
