@@ -547,6 +547,11 @@ html body .hero h1 .title-char{animation:letterRise .65s cubic-bezier(.2,.7,.2,1
 html body .hero h1 em.title-line:nth-of-type(1) .title-char{animation-delay:0ms,calc(3.8s + var(--wave-delay,0s) * 7)!important}
 html body .hero h1 em.title-line:nth-of-type(2) .title-char{animation-delay:0ms,calc(4.4s + var(--wave-delay,0s) * 7)!important}
 @media (prefers-reduced-motion:reduce){html body .hero h1 .title-char{animation:letterRise .65s both;animation-delay:0ms!important}}
+/* Celular: contorno sin lineas internas (usa sombras en vez de trazo) */
+@media (max-width:900px),(pointer:coarse){
+.hx,.hx-child{-webkit-text-stroke:0!important}
+.hx{filter:drop-shadow(.9px 0 0 var(--hs,#c59a50)) drop-shadow(-.9px 0 0 var(--hs,#c59a50)) drop-shadow(0 .9px 0 var(--hs,#c59a50)) drop-shadow(0 -.9px 0 var(--hs,#c59a50))}
+}
 /* Logo nuevo: encabezado y pie */
 .brand-logo{width:104px;height:104px}
 footer{align-items:center}
