@@ -554,6 +554,10 @@ html body .hero h1 em.title-line:nth-of-type(2) .title-char{animation-delay:0ms,
 }
 /* Que el relleno cubra las letras con cola (p, q, g, y) y los bordes */
 .hx{padding:.14em .08em .26em;margin:-.14em -.08em -.26em}
+/* Latido suave en el titulo principal */
+@keyframes heartbeat{0%,34%,100%{scale:1}8%{scale:1.022}15%{scale:1.004}22%{scale:1.014}}
+html body .hero h1{transform-origin:left center;animation:heartbeat 4.8s ease-in-out 4.6s infinite;will-change:scale}
+@media (prefers-reduced-motion:reduce){html body .hero h1{animation:none}}
 /* Logo nuevo: encabezado y pie */
 .brand-logo{width:104px;height:104px}
 footer{align-items:center}
