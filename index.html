@@ -1047,13 +1047,13 @@ function pick(el){
 if(el.closest('#snd'))return null;
 if(el.closest('.whatsapp-float,.svc-wa,.price-list a,a[href*="wa.me"],#send'))return'pop';
 if(el.closest('.footer-social a,.contact-social a'))return'chime';
-if(el.closest('.g-tab,.types button,.types label'))return'tick';
+if(el.closest('.g-tab,.types button,.types label,.dz-actions a,.dz-more'))return'tick';
 if(el.closest('.swatch,.swatches button'))return'swatch';
-if(el.closest('.style-btn,.dz-actions a,.dz-more'))return'pencil';
+if(el.closest('.style-btn'))return'pencil';
 if(el.closest('#g-grid button,#g-grid a,#g-grid figure,#g-more,.lb-btn,#lb button'))return'zoom';
 if(el.closest('.nav a,.button,.review-cta,.map-button,button,a[href^="#"]'))return'click';
 return null;}
-document.addEventListener('click',function(e){if(!on)return;var k=pick(e.target);if(k&&S[k])try{S[k]();}catch(x){}},true);
+document.addEventListener('click',function(e){if(!on||!e.isTrusted)return;var k=pick(e.target);if(k&&S[k])try{S[k]();}catch(x){}},true);
 function paint(){b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Apagar sonidos de los botones':'Activar sonidos de los botones');document.getElementById('snd-t').textContent=on?'Sonido activado':'Sonido';}
 b.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0');}catch(e){}paint();if(on){C();S.chime();}});
 paint();
