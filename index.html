@@ -1115,10 +1115,10 @@ function loop(){cx+=(x-cx)*.14;cy+=(y-cy)*.14;g.style.transform='translate('+cx+
 })();
 </script><script>
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var hs=[].slice.call(document.querySelectorAll('main h2'));
+var hs=[].slice.call(document.querySelectorAll('main h2, main .image-story .caption p'));
 var io='IntersectionObserver'in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('hx-in',e.isIntersecting);});},{threshold:.2}):null;
 hs.forEach(function(el,i){var cs=getComputedStyle(el),c=cs.color,m=c.match(/[\d.]+/g);if(!m||(m.length>3&&+m[3]===0))return;
-var dark=(+m[0]*299+ +m[1]*587+ +m[2]*114)/1000>150,cm=!!el.closest('.dz');
+var dark=(+m[0]*299+ +m[1]*587+ +m[2]*114)/1000>150,cm=!!el.closest('.dz,.image-story');
 el.style.setProperty('--hc',c);el.style.setProperty('--hl',dark?(+m[2]<190?'#ffffff':'#e2c78e'):'#c59a50');
 el.classList.add('hx');if(cm)el.classList.add('hx--cmyk');
 el.style.animationDelay=(-(i%5)*1.3)+'s';
