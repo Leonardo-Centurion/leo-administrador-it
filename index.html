@@ -575,6 +575,18 @@ html body .hero h1{transform-origin:left center;animation:heartbeat 4.8s ease-in
 @media(prefers-reduced-motion:reduce){.trust:after{animation:none;display:none}}
 @media(max-width:480px){.trust{flex-direction:column;align-items:flex-start;gap:9px;font-size:13px}}
 .save-contact{display:inline-block;margin-top:2px}
+/* Cinta: efectos extra */
+.trust:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);background-size:28% 100%;background-repeat:no-repeat;background-position:-30% 0;animation:trustLine 7s ease-in-out 2s infinite;pointer-events:none}
+@keyframes trustLine{0%,6%{background-position:-30% 0}62%,100%{background-position:130% 0}}
+.trust.visible svg path{stroke-dasharray:32;animation:trustDraw 7s ease-out infinite}
+.trust.visible span:nth-child(2) svg path{animation-delay:.5s}
+.trust.visible span:nth-child(3) svg path{animation-delay:1s}
+.trust.visible span svg{animation:trustGlow 7s ease-out infinite}
+.trust.visible span:nth-child(2) svg{animation-delay:.5s}
+.trust.visible span:nth-child(3) svg{animation-delay:1s}
+@keyframes trustDraw{0%{stroke-dashoffset:32;opacity:.2}10%{opacity:1}22%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes trustGlow{0%,8%{filter:none;transform:scale(1)}16%{filter:drop-shadow(0 0 7px #f1dfb6);transform:scale(1.28)}30%,100%{filter:none;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.trust:before{animation:none;display:none}.trust.visible svg,.trust.visible svg path{animation:none}}
 /* Logo nuevo: encabezado y pie */
 .brand-logo{width:104px;height:104px}
 footer{align-items:center}
