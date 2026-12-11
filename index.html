@@ -582,6 +582,35 @@ html body .hero h1{transform-origin:left center;animation:heartbeat 4.8s ease-in
 @keyframes trustDraw{0%{stroke-dashoffset:32;opacity:.2}10%{opacity:1}22%,100%{stroke-dashoffset:0;opacity:1}}
 @keyframes trustGlow{0%,8%{filter:none;transform:scale(1)}16%{filter:drop-shadow(0 0 7px #f1dfb6);transform:scale(1.28)}30%,100%{filter:none;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.trust:before{animation:none;display:none}.trust.visible svg,.trust.visible svg path{animation:none}}
+/* Por dentro de tu equipo: anillo de piezas */
+.orbit{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#25392f 0,#16231f 55%,#0f1815 100%);color:#fff;padding:clamp(64px,8vw,112px) 0 clamp(50px,6vw,84px)}
+.orbit-head{text-align:center;padding:0 var(--gutter);max-width:900px;margin:0 auto}
+.orbit-head h2{margin:0;color:#fff;font:600 clamp(38px,5.2vw,68px)/.98 var(--display);letter-spacing:-.045em}
+.orbit-note{max-width:560px;margin:18px auto 0;color:#b9c4bf;font-size:clamp(15px,1.4vw,17px);line-height:1.6}
+.orbit-wrap{position:relative;height:calc(540px*var(--os,1));margin-top:0;overflow:hidden;pointer-events:none}
+.o-stage{position:absolute;left:50%;top:0;width:1200px;height:540px;margin-left:-600px;transform:scale(var(--os,1));transform-origin:50% 0}
+.o-scene{position:absolute;inset:0;perspective:2200px;perspective-origin:600px 260px}
+.o-world{position:absolute;inset:0;transform-style:preserve-3d}
+.o-nb{position:absolute;left:320px;top:36px;width:560px;height:366px;max-width:none;transform:translateZ(0);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.o-ringwrap{position:absolute;left:600px;top:250px;width:0;height:0;transform-style:preserve-3d}
+.o-orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15deg) rotateZ(-2.5deg)}
+.o-spin,.o-pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.o-path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(226,199,142,.28)}
+.o-st{position:absolute;overflow:hidden}
+.o-pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden}
+.o-pn.glass{background:linear-gradient(100deg,rgba(38,58,50,.96),rgba(24,38,33,.94) 50%,rgba(40,60,52,.96));box-shadow:inset 0 0 0 1px rgba(226,199,142,.42),inset 0 -14px 24px rgba(0,0,0,.12)}
+.o-pn.tile{background:#222 center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(226,199,142,.5)}
+.o-pn.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,16,14,.78),rgba(10,16,14,0) 55%)}
+.o-pn .ct{position:absolute;inset:0;transition:opacity .35s}
+.o-pn.tile .lb{position:absolute;left:14px;bottom:10px;z-index:1;font:600 17px/1.1 var(--sans);letter-spacing:-.02em;color:#fff}
+.o-pn.tile .lb{transition:opacity .35s}
+.o-pn i{position:absolute;left:18px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,#e2c78e,#c59a50);color:#16231f}
+.o-pn i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.o-pn b{position:absolute;left:62px;font:600 20px/22px var(--sans);letter-spacing:-.025em;color:#fff;white-space:nowrap}
+.o-pn small{position:absolute;left:62px;font:500 12px/14px var(--sans);color:#b9c4bf;white-space:nowrap}
+.o-bk .o-pn,.o-bk .o-pn.tile{background:rgba(255,255,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(226,199,142,.16)}
+.o-bk .o-pn.tile:after{display:none}.o-bk .ct,.o-bk .lb{opacity:0}
+.orbit-cta{text-align:center;margin-top:clamp(2px,1vw,14px);padding:0 var(--gutter)}
 /* Logo nuevo: encabezado y pie */
 .brand-logo{width:104px;height:104px}
 footer{align-items:center}
@@ -597,6 +626,20 @@ footer{align-items:center}
 <main>
 <section class="hero" id="inicio"><video class="hero-video motion-video" id="hero-video" muted="" loop="" playsinline="" preload="none" poster="assets/placa-madre.jpg" aria-hidden="true"><source src="assets/motherboard-loop.mp4" type="video/mp4"></video><div class="hero-inner"><div class="reveal"><p class="eyebrow">Soporte, repuestos y cuidado técnico</p><h1><span class="title-line" data-delay="0.08">Tecnología</span><br><em class="title-line" data-delay="0.42">en buenas</em><br><em class="title-line" data-delay="0.72">manos.</em></h1><p class="hero-copy">Insumos informáticos originales a pedido y servicio técnico para computadoras e impresoras. Te ayudamos a elegir lo que funciona con tus equipos.</p><p class="open-now" data-open hidden><i aria-hidden="true"></i><span></span></p><div class="actions"><a class="button gold-button" href="https://wa.me/5493782503432?text=Hola%2C%20quiero%20consultar%20por%20un%20producto%20para%20comprar." target="_blank" rel="noopener">Comprar ahora <span aria-hidden="true">↗</span></a><a class="button outline-button" href="https://wa.me/5493782503432?text=Hola%2C%20quisiera%20solicitar%20un%20presupuesto%20gratis." target="_blank" rel="noopener">Solicitar presupuesto gratis</a></div></div><div class="hero-index">Leo Administrador IT <span>01 — 03</span></div></div><div class="scroll-cue">Deslizá para explorar</div></section>
 <div class="trust reveal" role="note"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Reparación generalmente en el día</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.8 7.4-7 9.5-4.2-2.1-7-5.3-7-9.5V6l7-3z"></path><path d="M9 12l2.3 2.3L15.5 10"></path></svg>1 mes de garantía</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Presupuesto gratis</span></div>
+<section class="orbit" id="por-dentro" aria-labelledby="orbit-title"><div class="orbit-head reveal"><p class="eyebrow">Por dentro de tu equipo</p><h2 id="orbit-title">Cada parte,<br>bien cuidada.</h2><p class="orbit-note">Memoria, disco, placa de video y más. Revisamos cada pieza para que tu PC o notebook vuelva a rendir.</p></div><div class="orbit-wrap" aria-hidden="true"><div class="o-stage"><div class="o-scene"><div class="o-world"><svg class="o-nb" viewBox="0 0 520 340" aria-hidden="true"><defs>
+<linearGradient id="nbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d3550"/><stop offset=".55" stop-color="#0a2233"/><stop offset="1" stop-color="#07131d"/></linearGradient>
+<linearGradient id="nbB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5e2"/><stop offset="1" stop-color="#8d9894"/></linearGradient>
+<radialGradient id="nbG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#38bdf8" stop-opacity=".5"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="260" cy="150" rx="250" ry="150" fill="url(#nbG)" opacity=".5"/>
+<rect x="66" y="6" width="388" height="246" rx="18" fill="#101a17" stroke="#4a5a54" stroke-width="2"/>
+<rect x="82" y="22" width="356" height="214" rx="8" fill="url(#nbS)"/>
+<circle cx="260" cy="14" r="2.2" fill="#2f403a"/>
+<image href="assets/logo-leo.png" x="185" y="34" width="150" height="155" preserveAspectRatio="xMidYMid meet"/>
+<path d="M82 236h356" stroke="#38bdf8" stroke-opacity=".25"/>
+<path d="M40 254h440l30 38H10z" fill="url(#nbB)"/>
+<path d="M40 254h440" stroke="#fff" stroke-opacity=".6"/>
+<g fill="#2a3531" opacity=".55"><rect x="70.0" y="260" width="23" height="6" rx="1.5"/><rect x="98.5" y="260" width="23" height="6" rx="1.5"/><rect x="127.0" y="260" width="23" height="6" rx="1.5"/><rect x="155.5" y="260" width="23" height="6" rx="1.5"/><rect x="184.0" y="260" width="23" height="6" rx="1.5"/><rect x="212.5" y="260" width="23" height="6" rx="1.5"/><rect x="241.0" y="260" width="23" height="6" rx="1.5"/><rect x="269.5" y="260" width="23" height="6" rx="1.5"/><rect x="298.0" y="260" width="23" height="6" rx="1.5"/><rect x="326.5" y="260" width="23" height="6" rx="1.5"/><rect x="355.0" y="260" width="23" height="6" rx="1.5"/><rect x="383.5" y="260" width="23" height="6" rx="1.5"/><rect x="412.0" y="260" width="23" height="6" rx="1.5"/><rect x="440.5" y="260" width="23" height="6" rx="1.5"/><rect x="70.0" y="269" width="23" height="6" rx="1.5"/><rect x="98.5" y="269" width="23" height="6" rx="1.5"/><rect x="127.0" y="269" width="23" height="6" rx="1.5"/><rect x="155.5" y="269" width="23" height="6" rx="1.5"/><rect x="184.0" y="269" width="23" height="6" rx="1.5"/><rect x="212.5" y="269" width="23" height="6" rx="1.5"/><rect x="241.0" y="269" width="23" height="6" rx="1.5"/><rect x="269.5" y="269" width="23" height="6" rx="1.5"/><rect x="298.0" y="269" width="23" height="6" rx="1.5"/><rect x="326.5" y="269" width="23" height="6" rx="1.5"/><rect x="355.0" y="269" width="23" height="6" rx="1.5"/><rect x="383.5" y="269" width="23" height="6" rx="1.5"/><rect x="412.0" y="269" width="23" height="6" rx="1.5"/><rect x="440.5" y="269" width="23" height="6" rx="1.5"/><rect x="70.0" y="278" width="23" height="6" rx="1.5"/><rect x="98.5" y="278" width="23" height="6" rx="1.5"/><rect x="127.0" y="278" width="23" height="6" rx="1.5"/><rect x="155.5" y="278" width="23" height="6" rx="1.5"/><rect x="184.0" y="278" width="23" height="6" rx="1.5"/><rect x="212.5" y="278" width="23" height="6" rx="1.5"/><rect x="241.0" y="278" width="23" height="6" rx="1.5"/><rect x="269.5" y="278" width="23" height="6" rx="1.5"/><rect x="298.0" y="278" width="23" height="6" rx="1.5"/><rect x="326.5" y="278" width="23" height="6" rx="1.5"/><rect x="355.0" y="278" width="23" height="6" rx="1.5"/><rect x="383.5" y="278" width="23" height="6" rx="1.5"/><rect x="412.0" y="278" width="23" height="6" rx="1.5"/><rect x="440.5" y="278" width="23" height="6" rx="1.5"/></g><rect x="214" y="279" width="92" height="9" rx="3" fill="none" stroke="#5b6863" stroke-width="1.2"/>
+<rect x="10" y="292" width="500" height="12" rx="6" fill="#6c7773"/><rect x="212" y="292" width="96" height="5" rx="2.5" fill="#4d5753"/></svg><div class="o-ringwrap"><div class="o-orb"><div class="o-spin" id="o-spin"></div></div></div></div></div></div></div><div class="orbit-cta reveal"><a class="button gold-button" href="https://wa.me/5493782503432?text=Hola%20Leo%2C%20quiero%20consultar%20por%20mi%20equipo" target="_blank" rel="noopener">Consultar por mi equipo</a></div></section>
 <section class="facts" data-n="01"><div class="section-head reveal"><div><p class="eyebrow">Antes de elegir</p><h2>Tres cosas que<br><span>te conviene saber.</span></h2></div><p class="section-note">Un buen resultado empieza con datos claros sobre tu equipo y el uso que necesitás darle.</p></div><div class="fact-grid"><article class="fact reveal"><span class="fact-number">01 / Compatibilidad<svg class="fact-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></span><h3>Revisá el modelo exacto</h3><p>Conectores, medidas y especificaciones: confirmar esos datos antes de comprar evita incompatibilidades.</p></article><article class="fact reveal"><span class="fact-number">02 / Rendimiento<svg class="fact-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></span><h3>Pensá en el uso a largo plazo</h3><p>Un insumo de baja calidad puede afectar el equipo. Mirá el rendimiento y la compatibilidad, además del precio.</p></article><article class="fact reveal"><span class="fact-number">03 / A pedido<svg class="fact-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></span><h3>Elegí con el catálogo</h3><p>Te enviamos marcas y precios para que elijas la opción adecuada para tus necesidades.</p></article></div></section>
 <section class="detail-shot" aria-labelledby="detail-title">
   <div class="detail-copy reveal">
@@ -1175,5 +1218,48 @@ el.style.setProperty('--hc',c);el.style.setProperty('--hs',(+m[0]>150&&+m[2]<190
 el.classList.add('hx');kids.forEach(function(x){var k=x[0];k.style.setProperty('--cc',x[1]);k.style.setProperty('--cs',(function(q){return(+q[0]>150&&+q[2]<190&&+q[0]>+q[2]+40)?'#16231f':'#c59a50';})(x[1].match(/[\d.]+/g)));k.style.setProperty('--cl',dark?'#ffffff':'#16231f');k.style.animationDelay=el.style.animationDelay||'0s';k.classList.add('hx-child');});if(cm)el.classList.add('hx--cmyk');
 el.style.animationDelay=(-(i%5)*1.3)+'s';
 if(io)io.observe(el);else el.classList.add('hx-in');});
+})();
+</script><script>
+(function(){var sec=document.getElementById('por-dentro');if(!sec)return;
+var wrap=sec.querySelector('.orbit-wrap'),spin=document.getElementById('o-spin');if(!wrap||!spin)return;
+var IC={"ram": "<rect x=\"2\" y=\"8\" width=\"20\" height=\"8\" rx=\"1\"/><path d=\"M5 11h3M10.5 11h3M16 11h3M5 16v2.5M8.5 16v2.5M12 16v2.5M15.5 16v2.5M19 16v2.5\"/>", "ssd": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\"/><rect x=\"8\" y=\"7.5\" width=\"8\" height=\"5\" rx=\"1\"/><path d=\"M8 16.5h8\"/>", "gpu": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"10\" rx=\"1.5\"/><circle cx=\"9\" cy=\"12\" r=\"3\"/><circle cx=\"16\" cy=\"12\" r=\"2\"/><path d=\"M5 17v2.5M8 17v2.5\"/>", "cpu": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"/><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"/><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"/>", "fan": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\"/><path d=\"M12 10.6V4.5M13.2 12.7l5.3 3M10.8 12.7l-5.3 3\"/>", "bat": "<rect x=\"2\" y=\"8\" width=\"17\" height=\"9\" rx=\"2\"/><path d=\"M21.5 11v3\"/><rect x=\"4.5\" y=\"10.5\" width=\"7\" height=\"4\" rx=\".6\"/>", "clean": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z\"/>", "win": "<rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"3\" y=\"13\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"1\"/>", "net": "<path d=\"M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0\"/><circle cx=\"12\" cy=\"19\" r=\"1.2\"/>"};
+var PH={a:'assets/galeria/pc-12-mini.jpg',b:'assets/galeria/pc-08-mini.jpg',c:'assets/galeria/pc-01-mini.jpg',d:'assets/galeria/pc-07-mini.jpg',e:'assets/galeria/pc-06-mini.jpg'};
+var P=[[-18.1,33.5,-31,76,'card',['ram','Memoria RAM','Más fluidez al trabajar']],
+[-4.9,29.2,92,67,'card',['ssd','Disco SSD','Arranque en segundos']],
+[47.3,38.9,39,67,'card',['gpu','Placa de video','Imagen y juegos']],
+[-41.5,29.6,78,81,'tile',['a','Placa madre']],
+[44.3,29,142,68,'tile',['b','Disco SSD']],
+[-103.8,24,-27,83,'card',['cpu','Procesador','El cerebro del equipo']],
+[112.6,20.8,-20,81,'tile',['c','Notebook']],
+[-105.2,21,82,66,'tile',['d','Disco rígido']],
+[-127.3,20,65,68,'card',['clean','Limpieza','Polvo y pasta térmica']],
+[115.5,25,108,63,'card',['fan','Cooler','Menos calor']],
+[150,22,-27,83,'card',['bat','Batería','Autonomía']],
+[178,26,63,76,'tile',['e','En el taller']],
+[-150,24,-22,72,'card',['win','Windows','Instalación y drivers']],[-175,24,128,64,'card',['net','Redes','Wi-Fi y conexión']]];
+function inner(k,x,W,H){
+if(k==='card'){return '<div class="o-pn glass" style="width:'+W+'px;height:'+H+'px"><div class="ct"><i><svg viewBox="0 0 24 24">'+IC[x[0]]+'</svg></i><b style="top:'+(H/2-24)+'px">'+x[1]+'</b><small style="top:'+(H/2+3)+'px">'+x[2]+'</small></div></div>';}
+if(k==='tile'){return '<div class="o-pn tile" style="width:'+W+'px;height:'+H+'px;background-image:url('+PH[x[0]]+')"><span class="lb">'+x[1]+'</span></div>';}
+return '<div class="o-pn glass" style="width:'+W+'px;height:'+H+'px"></div>';}
+var R=430,MAX=2.6,SECS=52,rad=Math.PI/180,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var path=document.createElement('div');path.className='o-path';
+path.style.cssText='width:'+2*(R+3)+'px;height:'+2*(R+3)+'px;left:'+-(R+3)+'px;top:'+-(R+3)+'px;transform:translateY(-40px) rotateX(90deg)';
+spin.parentNode.insertBefore(path,spin);
+var panels=P.map(function(p){var phi=p[0],arc=p[1],y=p[2],H=p[3],k=p[4],n=Math.ceil(arc/MAX),d=arc/n,W=R*arc*rad,slice=W/n,chord=2*R*Math.sin(d*rad/2)+2.4,el=document.createElement('div'),html='';
+el.className='o-pnl';
+for(var i=0;i<n;i++){var a=phi-arc/2+d*(i+.5);
+html+='<div class="o-st" style="width:'+chord.toFixed(2)+'px;height:'+H+'px;left:'+(-chord/2).toFixed(2)+'px;top:'+(y-H/2)+'px;transform:rotateY('+a.toFixed(3)+'deg) translateZ('+(R*Math.cos(d*rad/2)).toFixed(2)+'px)"><div style="position:absolute;top:0;left:'+(-(i*slice)-(chord-slice)/2).toFixed(2)+'px">'+inner(k,p[5],W.toFixed(1),H)+'</div></div>';}
+el.innerHTML=html;spin.appendChild(el);return{el:el,phi:phi,back:null};});
+function place(a){spin.style.transform='rotateY('+a.toFixed(2)+'deg)';
+panels.forEach(function(p){var b=Math.cos((p.phi+a)*rad)<.02;if(b!==p.back){p.back=b;p.el.classList.toggle('o-bk',b);}});}
+window.__orbitPlace=place;place(0);
+function fit(){var s=Math.min(1.15,Math.max(.52,sec.clientWidth/1100));wrap.style.setProperty('--os',s);}
+fit();addEventListener('resize',fit);
+if(reduce)return;
+var raf=0,t0=0,vis=false,off=0;
+function loop(now){if(!t0)t0=now-off;off=now-t0;place(off/1000*(360/SECS));raf=requestAnimationFrame(loop);}
+function go(){if(!raf&&vis){t0=0;raf=requestAnimationFrame(loop);}}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?go():stop();},{rootMargin:'120px'}).observe(sec);}else{vis=true;go();}
 })();
 </script></body></html>
