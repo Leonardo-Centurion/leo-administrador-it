@@ -1229,14 +1229,14 @@ var P=[[-18.1,33.5,-31,76,'card',['ram','Memoria RAM','Más fluidez al trabajar'
 [47.3,38.9,39,67,'card',['gpu','Placa de video','Imagen y juegos']],
 [-41.5,29.6,78,81,'tile',['a','Placa madre']],
 [44.3,29,142,68,'tile',['b','Disco SSD']],
-[-103.8,24,-27,83,'card',['cpu','Procesador','El cerebro del equipo']],
+[-103.8,24,-33,76,'card',['cpu','Procesador','El cerebro del equipo']],
 [112.6,20.8,-20,81,'tile',['c','Notebook']],
-[-105.2,21,82,66,'tile',['d','Disco rígido']],
-[-127.3,20,65,68,'card',['clean','Limpieza','Polvo y pasta térmica']],
+[-105.2,21,112,66,'tile',['d','Disco rígido']],
+[-128,22,42,52,'card',['clean','Limpieza','Quita el polvo']],
 [115.5,25,108,63,'card',['fan','Cooler','Menos calor']],
 [150,22,-27,83,'card',['bat','Batería','Autonomía']],
-[178,26,63,76,'tile',['e','En el taller']],
-[-150,24,-22,72,'card',['win','Windows','Instalación y drivers']],[-175,24,128,64,'card',['net','Redes','Wi-Fi y conexión']]];
+[178,26,48,76,'tile',['e','En el taller']],
+[-150,24,-31,66,'card',['win','Windows','Instalación y drivers']],[-175,24,146,64,'card',['net','Redes','Wi-Fi y conexión']]];
 function inner(k,x,W,H){
 if(k==='card'){return '<div class="o-pn glass" style="width:'+W+'px;height:'+H+'px"><div class="ct"><i><svg viewBox="0 0 24 24">'+IC[x[0]]+'</svg></i><b style="top:'+(H/2-24)+'px">'+x[1]+'</b><small style="top:'+(H/2+3)+'px">'+x[2]+'</small></div></div>';}
 if(k==='tile'){return '<div class="o-pn tile" style="width:'+W+'px;height:'+H+'px;background-image:url('+PH[x[0]]+')"><span class="lb">'+x[1]+'</span></div>';}
