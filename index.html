@@ -1051,6 +1051,14 @@ html body .prices{overflow-x:clip}
 .dz .dz-band h2.dots-show{opacity:1;transition:opacity .9s ease}
 .dots-canvas{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:opacity .9s ease}
 .dots-canvas.out{opacity:0}
+/* Logo: giro cada 15 s con brillo resplandeciente */
+.logo-shine{transform-style:preserve-3d}
+.logo-shine:before{content:"";position:absolute;inset:-4%;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 22% 30%,rgba(255,255,255,.95),transparent 38%),radial-gradient(circle at 78% 24%,rgba(120,210,255,.95),transparent 40%),radial-gradient(circle at 60% 82%,rgba(70,140,255,.9),transparent 42%),radial-gradient(circle at 14% 80%,rgba(190,235,255,.85),transparent 36%);background-size:180% 180%;-webkit-mask:url("assets/logo-leo.png") center/contain no-repeat;mask:url("assets/logo-leo.png") center/contain no-repeat}
+.logo-shine.lf-go{animation:lfFlip 2.1s cubic-bezier(.55,0,.25,1) both}
+.logo-shine.lf-go:before{animation:lfGlare 2.1s ease-in-out both}
+@keyframes lfFlip{0%{transform:perspective(700px) rotateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(90,200,255,0))}35%{filter:drop-shadow(0 0 16px rgba(90,200,255,.9))}50%{transform:perspective(700px) rotateY(180deg) scale(1.12)}75%{filter:drop-shadow(0 0 22px rgba(120,215,255,1))}100%{transform:perspective(700px) rotateY(360deg) scale(1);filter:drop-shadow(0 0 0 rgba(90,200,255,0))}}
+@keyframes lfGlare{0%{opacity:0;background-position:0% 0%}30%{opacity:.85}60%{opacity:1;background-position:100% 100%}100%{opacity:0;background-position:50% 100%}}
+@media(prefers-reduced-motion:reduce){.logo-shine.lf-go,.logo-shine.lf-go:before{animation:none}}
 /* Dock de preguntas frecuentes */
 .faq-right{min-width:0}
 .faq-dockwrap{margin-bottom:22px}
@@ -1524,5 +1532,11 @@ requestAnimationFrame(frame)}catch(e){busy=false;if(c)c.remove();t.classList.rem
 var tm=0;function loop(){clearTimeout(tm);tm=setTimeout(function(){if(vis&&!document.hidden)run();loop()},15000)}
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was&&!busy)setTimeout(function(){if(vis)run()},1100)},{threshold:.45}).observe(band)}
 loop();
+})();
+</script><script>
+(function(){var els=[].slice.call(document.querySelectorAll('.logo-shine'));if(!els.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function go(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.classList.remove('lf-go');void el.offsetWidth;el.classList.add('lf-go');setTimeout(function(){el.classList.remove('lf-go')},2300)}
+function all(){if(document.hidden)return;els.forEach(go)}
+setTimeout(all,2500);setInterval(all,15000);
 })();
 </script></body></html>
