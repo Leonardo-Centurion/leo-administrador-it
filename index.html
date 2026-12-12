@@ -1033,6 +1033,19 @@ html body .orbit{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://w
 .hero h1.pfx-show{opacity:1;transition:opacity .8s ease}
 .pfx-canvas{position:absolute;z-index:3;pointer-events:none;transition:opacity .8s ease}
 .pfx-canvas.out{opacity:0}
+/* Precios: titulo con capas de color que se arman y rebobinan */
+#prices-title{position:relative;isolation:isolate}
+html body .prices{overflow-x:clip}
+#prices-title .rw{position:absolute;left:0;top:0;width:100%;margin:0;font:inherit;letter-spacing:inherit;line-height:inherit;pointer-events:none;opacity:0;z-index:-1;-webkit-text-fill-color:currentColor;white-space:nowrap}
+#prices-title .rw-a{color:#00b4d8;--dx:10px;--dy:8px}
+#prices-title .rw-b{color:#ff1493;--dx:20px;--dy:16px}
+#prices-title .rw-c{color:#ff1493;--dx:34px;--dy:30px;filter:blur(7px)}
+#prices-title.rw-go .rw{animation:rwRun 3.2s cubic-bezier(.5,0,.3,1) both}
+#prices-title.rw-go .rw-b{animation-delay:.12s}
+#prices-title.rw-go .rw-c{animation-delay:.26s;animation-name:rwGhost}
+@keyframes rwRun{0%{opacity:0;transform:translate(0,0)}22%{opacity:1;transform:translate(var(--dx),var(--dy))}62%{opacity:1;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(0,0)}}
+@keyframes rwGhost{0%{opacity:0;transform:translate(0,0)}22%{opacity:.55;transform:translate(var(--dx),var(--dy))}62%{opacity:.55;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){#prices-title .rw{display:none}}
 /* Dock de preguntas frecuentes */
 .faq-right{min-width:0}
 .faq-dockwrap{margin-bottom:22px}
@@ -1468,5 +1481,13 @@ if(h<60){r=c;g=x;b=0}else if(h<120){r=x;g=c;b=0}else if(h<180){r=0;g=c;b=x}else 
 return[(r+m)*255,(g+m)*255,(b+m)*255]}
 requestAnimationFrame(frame)}catch(e){reveal()}}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(start,120)}).catch(function(){setTimeout(start,120)});
+})();
+</script><script>
+(function(){var t=document.getElementById('prices-title');if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var html=t.innerHTML;['rw-a','rw-b','rw-c'].forEach(function(c){var d=document.createElement('span');d.className='rw '+c;d.setAttribute('aria-hidden','true');d.innerHTML=html;t.appendChild(d)});
+var vis=false,tm=0;function run(){t.classList.remove('rw-go');void t.offsetWidth;t.classList.add('rw-go')}
+function loop(){clearTimeout(tm);tm=setTimeout(function(){if(vis&&!document.hidden)run();loop()},15000)}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was){setTimeout(run,500)}},{threshold:.5}).observe(t)}
+loop();
 })();
 </script></body></html>
