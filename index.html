@@ -1109,6 +1109,13 @@ box-shadow:0 0 18px rgba(255,255,255,.35),inset 0 0 14px rgba(255,255,255,.18)}
 .nav a:hover,.nav a:focus-visible{letter-spacing:.045em;text-shadow:-.8px 0 rgba(255,60,60,.55),.8px 0 rgba(60,200,255,.55)}
 @media(hover:none){.nav a:before{display:none}.nav a:hover{letter-spacing:normal;text-shadow:none}}
 @media(prefers-reduced-motion:reduce){.nav a,.nav a:before{transition:none}}
+/* Cuidamos cada parte: neon RGB por sectores */
+.image-story .caption p.neon{position:relative;isolation:isolate}
+.image-story .caption p.neon .nz{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;padding:inherit;margin:0;font:inherit;letter-spacing:inherit;line-height:inherit;pointer-events:none;-webkit-text-stroke:0;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(100deg,transparent 0 24%,#ff2a3d 33%,#ffe14a 41%,#2dff74 50%,#2a9bff 60%,#8a3dff 68%,transparent 77% 100%);background-size:320% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;animation:neonSweep 4.2s ease-in-out infinite}
+.image-story .caption p.neon .nz-a{filter:drop-shadow(0 0 3px rgba(255,255,255,.55)) drop-shadow(0 0 10px rgba(80,160,255,.8));z-index:2}
+.image-story .caption p.neon .nz-b{filter:blur(12px) saturate(1.5);opacity:.9;z-index:-1;animation-name:neonSweep}
+@keyframes neonSweep{0%{background-position:140% 0}100%{background-position:-40% 0}}
+@media(prefers-reduced-motion:reduce){.image-story .caption p.neon .nz{animation:none;background-position:50% 0}}
 /* Dock de preguntas frecuentes */
 .faq-right{min-width:0}
 .faq-dockwrap{margin-bottom:22px}
@@ -1612,4 +1619,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 els.forEach(function(p){io.observe(p)});
 setTimeout(function(){els.forEach(function(p){var r=p.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)p.classList.add('tg-on')})},3000);
 })();
+</script><script>
+(function(){var p=document.querySelector('.image-story .caption p');if(!p)return;var html=p.innerHTML;p.classList.add('neon');
+['nz-a','nz-b'].forEach(function(c){var d=document.createElement('span');d.className='nz '+c;d.setAttribute('aria-hidden','true');d.innerHTML=html;p.appendChild(d)})})();
 </script></body></html>
