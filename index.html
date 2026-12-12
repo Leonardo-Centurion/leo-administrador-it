@@ -1601,7 +1601,7 @@ loop();
 </script><script>
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
 var sel='main p, .closing p, footer p',skip='.ltr,.faq-item,.faq-list,.bk-fig,.env,.biz-card,.orbit-stage,.dock,.at-sr,[aria-hidden="true"],button,summary,script,style,svg,.review-actions,.reviews-empty .review-wa';
-var els=[].slice.call(document.querySelectorAll(sel)).filter(function(p){return p.textContent.trim().length>=90&&!p.closest(skip)&&!p.querySelector('p')});
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(p){return p.textContent.trim().length>=70&&!p.closest(skip)&&!p.querySelector('p')});
 function lum(c){var m=c.match(/[\d.]+/g);if(!m)return 0;return(.2126*m[0]+.7152*m[1]+.0722*m[2])/255}
 els.forEach(function(p){var n=0,tot=p.textContent.replace(/\s+/g,'').length,st=Math.min(22,2400/Math.max(1,tot));
 var dark=lum(getComputedStyle(p).color)>.55;p.style.setProperty('--gc',dark?'rgba(255,235,190,.95)':'rgba(197,154,80,.9)');p.style.setProperty('--gf',dark?'#fff':'#8a6420');p.style.setProperty('--st',st.toFixed(1)+'ms');
