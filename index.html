@@ -1100,6 +1100,15 @@ html body .prices{overflow-x:clip}
 @keyframes tgIgnite{0%{opacity:0;filter:blur(2px)}16%{opacity:1;filter:none;text-shadow:0 0 16px var(--gc),0 0 5px var(--gc);color:var(--gf,inherit)}100%{opacity:1;text-shadow:0 0 0 transparent}}
 .tg-w{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.tg-c{opacity:1!important;animation:none!important}}
+/* Menu: panel de trama con resplandor al pasar el mouse */
+.nav a{transition:letter-spacing .3s,text-shadow .3s}
+.nav a:before{content:"";position:absolute;inset:-9px -16px;z-index:-1;pointer-events:none;opacity:0;transform:scaleX(.8);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);
+background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) top/70% 1px no-repeat,linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) bottom/70% 1px no-repeat,linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) left 0 center/1px 150% no-repeat,linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) right 0 center/1px 150% no-repeat,radial-gradient(rgba(255,255,255,.34) .6px,transparent .9px) 0 0/3px 3px,rgba(255,255,255,.04);
+box-shadow:0 0 18px rgba(255,255,255,.35),inset 0 0 14px rgba(255,255,255,.18)}
+.nav a:hover:before,.nav a:focus-visible:before{opacity:1;transform:none}
+.nav a:hover,.nav a:focus-visible{letter-spacing:.045em;text-shadow:-.8px 0 rgba(255,60,60,.55),.8px 0 rgba(60,200,255,.55)}
+@media(hover:none){.nav a:before{display:none}.nav a:hover{letter-spacing:normal;text-shadow:none}}
+@media(prefers-reduced-motion:reduce){.nav a,.nav a:before{transition:none}}
 /* Dock de preguntas frecuentes */
 .faq-right{min-width:0}
 .faq-dockwrap{margin-bottom:22px}
