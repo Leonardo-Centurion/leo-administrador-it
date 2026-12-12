@@ -1028,6 +1028,16 @@ if ('serviceWorker' in navigator) {
 .faq-answer{padding:0 40px 18px 0;color:var(--muted);font-size:14px;line-height:1.7}
 .faq-answer p{max-width:570px;margin:0}
 @media(max-width:760px){.faq{grid-template-columns:1fr;gap:28px}}
+/* Botones importantes: borde holográfico y brillo de colores */
+@property --holo{syntax:"<angle>";inherits:false;initial-value:0deg}
+.button.holo{position:relative;isolation:isolate;overflow:hidden;border-radius:999px;padding-inline:26px}
+.button.holo:before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.6px;background:conic-gradient(from var(--holo),#ff8ad1,#ffd37a,#8affc9,#7ac8ff,#b48aff,#ff8ad1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.85;pointer-events:none;animation:holoSpin 7s linear infinite}
+.button.holo:after{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(circle at 20% 30%,rgba(255,120,200,.55),transparent 38%),radial-gradient(circle at 78% 24%,rgba(255,215,110,.5),transparent 36%),radial-gradient(circle at 62% 82%,rgba(110,200,255,.55),transparent 40%),radial-gradient(circle at 12% 86%,rgba(170,130,255,.5),transparent 36%);filter:blur(10px);opacity:.38;transition:opacity .4s;animation:holoDrift 9s ease-in-out infinite alternate;pointer-events:none}
+.button.holo:hover:after,.button.holo:focus-visible:after{opacity:.85}
+.button.holo.outline-button{background:rgba(22,35,31,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@keyframes holoSpin{to{--holo:360deg}}
+@keyframes holoDrift{from{transform:translate(-4%,-3%) rotate(0deg)}to{transform:translate(4%,3%) rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.button.holo:before,.button.holo:after{animation:none}}
 /* Dock de preguntas frecuentes */
 .faq-right{min-width:0}
 .faq-dockwrap{margin-bottom:22px}
@@ -1427,4 +1437,6 @@ function go(){if(!raf)raf=requestAnimationFrame(loop)}
 dock.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;btns.forEach(function(b,i){var r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),f=Math.max(0,1-d/D);tg[i]=1+(MAX-1)*f*f*(3-2*f)});go()});
 dock.addEventListener('pointerleave',function(){for(var i=0;i<tg.length;i++)tg[i]=1;go()})}
 })();
+</script><script>
+(function(){document.querySelectorAll('.button.gold-button,.button.call-button,.button.outline-button').forEach(function(b){if(b.classList.contains('map-button')||b.classList.contains('review-button'))return;if(b.classList.contains('outline-button')&&!b.classList.contains('call-button')&&!/presupuesto/i.test(b.textContent))return;b.classList.add('holo')})})();
 </script></body></html>
