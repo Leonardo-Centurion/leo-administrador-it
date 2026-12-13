@@ -1132,6 +1132,8 @@ background-image:radial-gradient(ellipse 9% 70% at 8% 50%,hsl(358,100%,62%),tran
 .sd-svg text{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .sd-svg .sd-a{stroke-width:1.7;stroke-dasharray:1400 1400;animation:sdA 1.5s cubic-bezier(.45,0,.3,1) both;animation-delay:var(--d)}
 .sd-svg .sd-b{stroke:#ff6a1a;stroke-width:2.6;stroke-dasharray:12 1400;filter:drop-shadow(0 0 3px #ff7a1a) drop-shadow(0 0 7px rgba(255,120,30,.8));animation:sdB 1.5s cubic-bezier(.45,0,.3,1) both;animation-delay:var(--d)}
+@media(prefers-reduced-motion:reduce){.sd-svg .sd-a{stroke-dasharray:none;animation:sdFade 1.2s ease both}}
+@keyframes sdFade{from{opacity:0}to{opacity:1}}
 @keyframes sdA{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
 @keyframes sdB{from{stroke-dashoffset:12;opacity:1}88%{opacity:1}to{stroke-dashoffset:-1388;opacity:0}}
 /* Dock de preguntas frecuentes */
@@ -1646,7 +1648,7 @@ t.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;v
 t.addEventListener('pointerleave',function(){t.classList.remove('foil-on');t.style.removeProperty('--fx')});
 })();
 </script><script>
-(function(){var h2=document.querySelector('.facts h2');if(!h2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(function(){var h2=document.querySelector('.facts h2');if(!h2)return;var soft=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var host=h2.parentElement;if(getComputedStyle(host).position==='static')host.style.position='relative';
 var NS='http://www.w3.org/2000/svg',busy=false,svg=null,cx=document.createElement('canvas').getContext('2d');
 function play(){if(busy)return;busy=true;try{
@@ -1654,13 +1656,13 @@ var hr=host.getBoundingClientRect(),w=document.createTreeWalker(h2,NodeFilter.SH
 while(n=w.nextNode()){var cs=getComputedStyle(n.parentElement);for(var i=0;i<n.nodeValue.length;i++){var c=n.nodeValue[i];if(/\s/.test(c))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();cx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;list.push({c:c,x:b.left-hr.left,y:b.top-hr.top+cx.measureText(c).fontBoundingBoxAscent,cs:cs,col:cs.color})}}
 if(!list.length){busy=false;return}
 svg=document.createElementNS(NS,'svg');svg.setAttribute('class','sd-svg');svg.setAttribute('width',hr.width);svg.setAttribute('height',hr.height);svg.setAttribute('aria-hidden','true');
-var st=Math.min(.075,2.2/list.length);
-list.forEach(function(o,i){['sd-a','sd-b'].forEach(function(k){var t=document.createElementNS(NS,'text');t.setAttribute('class',k);t.setAttribute('x',o.x);t.setAttribute('y',o.y);t.setAttribute('font-family',o.cs.fontFamily);t.setAttribute('font-size',o.cs.fontSize);t.setAttribute('font-weight',o.cs.fontWeight);t.setAttribute('font-style',o.cs.fontStyle);if(k==='sd-a')t.setAttribute('stroke',/rgba\(0, 0, 0, 0\)|transparent/.test(o.col)?'#16231f':o.col);t.style.setProperty('--d',(i*st).toFixed(3)+'s');t.textContent=o.c;svg.appendChild(t)})});
+var st=soft?0:Math.min(.075,2.2/list.length);
+list.forEach(function(o,i){(soft?['sd-a']:['sd-a','sd-b']).forEach(function(k){var t=document.createElementNS(NS,'text');t.setAttribute('class',k);t.setAttribute('x',o.x);t.setAttribute('y',o.y);t.setAttribute('font-family',o.cs.fontFamily);t.setAttribute('font-size',o.cs.fontSize);t.setAttribute('font-weight',o.cs.fontWeight);t.setAttribute('font-style',o.cs.fontStyle);if(k==='sd-a')t.setAttribute('stroke',/rgba\(0, 0, 0, 0\)|transparent/.test(o.col)?'#16231f':o.col);t.style.setProperty('--d',(i*st).toFixed(3)+'s');t.textContent=o.c;svg.appendChild(t)})});
 h2.classList.remove('sd-show');h2.classList.add('sd-hide');host.appendChild(svg);
-var total=(list.length*st+1.5)*1000+250,s=svg;
+var total=soft?1700:(list.length*st+1.5)*1000+250,s=svg;
 setTimeout(function(){h2.classList.remove('sd-hide');h2.classList.add('sd-show');s.classList.add('out');setTimeout(function(){s.remove();h2.classList.remove('sd-show');busy=false},1000)},total)}catch(e){busy=false;h2.classList.remove('sd-hide');if(svg)svg.remove()}}
 var done=false,vis=false;
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!done){done=true;setTimeout(play,700)}},{threshold:.6}).observe(h2)}
-setInterval(function(){if(done&&vis&&!busy&&!document.hidden)play()},15000);
+if(!soft)setInterval(function(){if(done&&vis&&!busy&&!document.hidden)play()},15000);
 })();
 </script></body></html>
