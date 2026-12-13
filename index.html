@@ -1659,8 +1659,8 @@ list.forEach(function(o,i){['sd-a','sd-b'].forEach(function(k){var t=document.cr
 h2.classList.remove('sd-show');h2.classList.add('sd-hide');host.appendChild(svg);
 var total=(list.length*st+1.5)*1000+250,s=svg;
 setTimeout(function(){h2.classList.remove('sd-hide');h2.classList.add('sd-show');s.classList.add('out');setTimeout(function(){s.remove();h2.classList.remove('sd-show');busy=false},1000)},total)}catch(e){busy=false;h2.classList.remove('sd-hide');if(svg)svg.remove()}}
-var done=false;
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting&&!done){done=true;setTimeout(play,700)}},{threshold:.6}).observe(h2)}
-h2.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&done)play()});
+var done=false,vis=false;
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!done){done=true;setTimeout(play,700)}},{threshold:.6}).observe(h2)}
+setInterval(function(){if(done&&vis&&!busy&&!document.hidden)play()},15000);
 })();
 </script></body></html>
