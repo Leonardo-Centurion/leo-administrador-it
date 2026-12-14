@@ -1143,7 +1143,7 @@ background-image:radial-gradient(ellipse 9% 70% at 8% 50%,hsl(358,100%,62%),tran
 .rv-c{position:absolute;display:block;white-space:pre;color:transparent;-webkit-text-stroke:0;transform-origin:50% 60%;pointer-events:auto;cursor:default}
 .rv-c.pop{color:#fff;-webkit-text-stroke:var(--sw) #c59a50;animation:rvPop .65s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--pd)}
 .rv-c:before,.rv-c:after{content:attr(data-c);position:absolute;left:0;top:0;white-space:pre;-webkit-text-stroke:0;pointer-events:none}
-.rv-c:before{color:var(--sc,#ffcf6b);opacity:0;text-shadow:0 0 12px var(--sc,#ffcf6b)}
+.rv-c:before{color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(180deg,#ffffff 0%,#dfe7ef 22%,#8d9aa7 46%,#f4f8fc 54%,#b4c0cc 76%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 5px rgba(215,232,255,.85));opacity:0}
 .rv-c.sw:before{animation:rvSweep .5s ease both;animation-delay:var(--sd)}
 .rv-c:after{color:transparent;-webkit-text-fill-color:transparent;background-image:var(--img);background-size:cover;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;opacity:0;transition:opacity .15s,background-position 3s ease-in-out}
 @media(hover:hover){.rv-c:hover:after{opacity:1;background-position:12% 50%}}
