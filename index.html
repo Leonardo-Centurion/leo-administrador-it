@@ -1143,7 +1143,7 @@ background-image:radial-gradient(ellipse 9% 70% at 8% 50%,hsl(358,100%,62%),tran
 .rv-c{position:absolute;display:block;white-space:pre;color:transparent;-webkit-text-stroke:0;transform-origin:50% 60%;pointer-events:auto;cursor:default}
 .rv-c.pop{color:#fff;-webkit-text-stroke:var(--sw) #c59a50;animation:rvPop .65s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--pd)}
 .rv-c:before,.rv-c:after{content:attr(data-c);position:absolute;left:0;top:0;white-space:pre;-webkit-text-stroke:0;pointer-events:none}
-.rv-c:before{color:#ff5a3c;opacity:0}
+.rv-c:before{color:var(--sc,#ffcf6b);opacity:0;text-shadow:0 0 12px var(--sc,#ffcf6b)}
 .rv-c.sw:before{animation:rvSweep .5s ease both;animation-delay:var(--sd)}
 .rv-c:after{color:transparent;-webkit-text-fill-color:transparent;background-image:var(--img);background-size:cover;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;opacity:0;transition:opacity .15s,background-position 3s ease-in-out}
 @media(hover:hover){.rv-c:hover:after{opacity:1;background-position:12% 50%}}
@@ -1681,21 +1681,22 @@ if(!soft)setInterval(function(){if(done&&vis&&!busy&&!document.hidden)play()},15
 </script><script>
 (function(){var t=document.getElementById('orbit-title');if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var host=t.parentElement;if(getComputedStyle(host).position==='static')host.style.position='relative';
-var IM=['pc-12','pc-08','pc-01','pc-07','pc-06','pc-03','pc-10'],wrap=null,built=false,started=false,tm=0;
+var busy=false,vis=false,IM=['pc-12','pc-08','pc-01','pc-07','pc-06','pc-03','pc-10'],wrap=null,built=false,started=false,tm=0;
 function build(entrance){if(wrap)wrap.remove();wrap=document.createElement('div');wrap.className='rv-wrap';wrap.setAttribute('aria-hidden','true');
 var hr=host.getBoundingClientRect(),w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT),n,idx=0,list=[];
 while(n=w.nextNode()){var cs=getComputedStyle(n.parentElement);for(var i=0;i<n.nodeValue.length;i++){var c=n.nodeValue[i];if(/\s/.test(c))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();list.push({c:c,b:b,cs:cs})}}
 var sw=parseFloat(getComputedStyle(t).webkitTextStrokeWidth)||2,tot=list.length;
 list.forEach(function(o,i){var s=document.createElement('span');s.className='rv-c'+(entrance?' pop':'');s.dataset.c=o.c;s.textContent=o.c;
 var st=s.style;st.left=(o.b.left-hr.left)+'px';st.top=(o.b.top-hr.top)+'px';st.width=o.b.width+'px';st.height=o.b.height+'px';st.font=o.cs.fontStyle+' '+o.cs.fontWeight+' '+o.cs.fontSize+' '+o.cs.fontFamily;st.lineHeight=o.b.height+'px';
-st.setProperty('--sw',sw+'px');st.setProperty('--pd',(i*.05).toFixed(2)+'s');st.setProperty('--sd',(i*.04).toFixed(2)+'s');st.setProperty('--img',"url('assets/galeria/"+IM[i%IM.length]+"-mini.jpg')");
+st.setProperty('--sw',sw+'px');st.setProperty('--sc',i%2?'#4cc2ff':'#ffcf6b');st.setProperty('--pd',(i*.05).toFixed(2)+'s');st.setProperty('--sd',(i*.04).toFixed(2)+'s');st.setProperty('--img',"url('assets/galeria/"+IM[i%IM.length]+"-mini.jpg')");
 s.querySelectorAll;wrap.appendChild(s)});
 host.appendChild(wrap);return tot}
-function start(){started=true;t.classList.add('rv-hide');var tot=build(true),pop=(tot*.05+.65)*1000;
+function start(){started=true;busy=true;t.classList.remove('rv-show');t.classList.add('rv-hide');var tot=build(true),pop=(tot*.05+.65)*1000;
 setTimeout(function(){wrap.querySelectorAll('.rv-c').forEach(function(s){s.classList.add('sw')});t.classList.remove('rv-hide');t.classList.add('rv-show');
-setTimeout(function(){wrap.querySelectorAll('.rv-c').forEach(function(s){s.classList.remove('pop')});t.classList.remove('rv-show');built=true},500)},pop+100);
-setTimeout(function(){if(!built){t.classList.remove('rv-hide')}},9000)}
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started)setTimeout(start,500)},{threshold:.6}).observe(t)}
+setTimeout(function(){wrap.querySelectorAll('.rv-c').forEach(function(s){s.classList.remove('pop')});t.classList.remove('rv-show');built=true;busy=false},500)},pop+100);
+setTimeout(function(){if(busy){t.classList.remove('rv-hide');busy=false}},9000)}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!started)setTimeout(start,500)},{threshold:.6}).observe(t)}
+setInterval(function(){if(started&&built&&vis&&!busy&&!document.hidden)start()},15000);
 addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){if(built)build(false)},250)});
 })();
 </script></body></html>
