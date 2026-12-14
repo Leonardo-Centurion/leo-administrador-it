@@ -1149,6 +1149,13 @@ background-image:radial-gradient(ellipse 9% 70% at 8% 50%,hsl(358,100%,62%),tran
 @media(hover:hover){.rv-c:hover:after{opacity:1;background-position:12% 50%}}
 @keyframes rvPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes rvSweep{0%{opacity:0}10%,70%{opacity:1}100%{opacity:0}}
+/* Navidad: gorro y nieve */
+.shat{position:absolute;z-index:3;width:68%;left:14%;top:-27%;pointer-events:none;line-height:0;transform:rotate(-9deg);transform-origin:50% 90%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.shat svg{width:100%;height:auto;display:block}
+.shat .pom{transform-origin:100px 20px;animation:shPom 3.2s ease-in-out infinite}
+@keyframes shPom{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media(prefers-reduced-motion:reduce){.shat .pom{animation:none}}
 /* Dock de preguntas frecuentes */
 .faq-right{min-width:0}
 .faq-dockwrap{margin-bottom:22px}
@@ -1699,4 +1706,16 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[
 setInterval(function(){if(started&&built&&vis&&!busy&&!document.hidden)start()},15000);
 addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){if(built)build(false)},250)});
 })();
-</script></body></html>
+</script><script>(function(){
+var svg='<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="shR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e53a3a"/><stop offset=".55" stop-color="#c41e2a"/><stop offset="1" stop-color="#8f1220"/></linearGradient><radialGradient id="shW" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe6ee"/></radialGradient></defs><path d="M14 74C18 44 38 14 70 12c14-1 24 6 28 16 3 8 6 14 12 18 4 3 6 8 6 14 0 4-3 7-6 8-30 6-66 8-96-2z" fill="url(#shR)"/><path d="M30 70C34 46 48 26 68 20" fill="none" stroke="#ff8a8a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path d="M6 74c-2 8 2 16 10 18 28 8 66 6 96-2 8-2 10-10 6-17-4-6-10-5-16-3-26 7-60 8-88 0-6-2-10-1-8 4z" fill="url(#shW)"/><g class="pom"><circle cx="100" cy="20" r="12" fill="url(#shW)"/><circle cx="96" cy="16" r="4" fill="#fff" fill-opacity=".8"/></g></svg>';
+document.querySelectorAll('.logo-shine').forEach(function(e){var s=document.createElement('span');s.className='shat';s.innerHTML=svg;e.appendChild(s)});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var c=document.createElement('canvas');c.className='snow-canvas';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+var x=c.getContext('2d'),W,H,d=Math.min(devicePixelRatio||1,2),F=[],N;
+function rs(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);N=Math.round(Math.min(70,Math.max(28,W/20)));while(F.length<N)F.push(mk(true));F.length=N}
+function mk(r){return{x:Math.random()*W,y:r?Math.random()*H:-10,r:1+Math.random()*2.6,v:.35+Math.random()*.8,s:Math.random()*6.28,a:.45+Math.random()*.45}}
+rs();addEventListener('resize',rs);
+function f(){if(!document.hidden){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var p=F[i];p.y+=p.v;p.s+=.012;p.x+=Math.sin(p.s)*.4;if(p.y>H+6){F[i]=mk(false);continue}
+x.beginPath();x.fillStyle='rgba(255,255,255,'+p.a+')';x.shadowColor='rgba(180,210,255,.8)';x.shadowBlur=4;x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}requestAnimationFrame(f)}
+f();
+})();</script></body></html>
