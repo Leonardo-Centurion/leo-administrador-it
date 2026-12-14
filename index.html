@@ -1150,8 +1150,10 @@ background-image:radial-gradient(ellipse 9% 70% at 8% 50%,hsl(358,100%,62%),tran
 @keyframes rvPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes rvSweep{0%{opacity:0}10%,70%{opacity:1}100%{opacity:0}}
 /* Navidad: gorro y nieve */
-/*SH*/.shat{position:absolute;z-index:3;width:70%;left:2%;top:-24%;pointer-events:none;line-height:0;transform:rotate(-4deg);transform-origin:50% 90%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
-.shat img{width:100%;height:auto;display:block}
+/*SH*/.shat{position:absolute;z-index:3;width:70%;left:14%;top:-24%;pointer-events:none;line-height:0;transform:rotate(-4deg);transform-origin:50% 90%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.shat img{width:100%;height:auto;display:block;transform-origin:50% 100%;animation:shHop 4s ease-in-out infinite}
+@keyframes shHop{0%,58%,100%{transform:translateY(0) rotate(0) scale(1,1)}64%{transform:translateY(2%) rotate(0) scale(1.05,.93)}74%{transform:translateY(-16%) rotate(-7deg) scale(.97,1.04)}84%{transform:translateY(0) rotate(4deg) scale(1.04,.95)}91%{transform:translateY(-5%) rotate(-2deg) scale(1,1)}96%{transform:translateY(0) rotate(0) scale(1,1)}}
+@media(prefers-reduced-motion:reduce){.shat img{animation:none}}
 .shat .pom{transform-origin:100px 20px;animation:shPom 3.2s ease-in-out infinite}
 @keyframes shPom{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 .snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
